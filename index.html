@@ -183,7 +183,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
    Grey frame 17 / 16 / 17 / 19 around one white sheet; "About Me" and "close" sit on the white; by default only the hint shows,
    hovering a picture shows its titled text (the face shows the bio, "Me"). */
 .win{--u:calc(100cqw / 1038);container-type:inline-size;position:relative;flex:none;width:min(600px,100%,calc((100dvh - 32px) * 1038 / 1071));aspect-ratio:1038/1071;outline:none}
-@media (min-width:1101px){.win{width:min(690px,100%,calc((100dvh - 32px) * 1038 / 1071))}} /* laptops and desktops: 15% bigger */
+@media (min-width:1101px){.win{width:min(660px,100%,calc((100dvh - 32px) * 1038 / 1071))}} /* laptops and desktops: 10% bigger */
 .win-in{position:absolute;inset:0;border:calc(4 * var(--u)) solid #858585;border-radius:calc(15 * var(--u));background:#d9d9d9;box-shadow:0 0 calc(72 * var(--u)) #000}
 .win-paper{position:absolute;left:calc(13 * var(--u));top:calc(12 * var(--u));width:calc(1004 * var(--u));height:calc(1036 * var(--u));background:var(--white);overflow:hidden}
 .win-head h2{position:absolute;z-index:1000;margin:0;left:calc(20 * var(--u));top:calc(12 * var(--u));font-size:calc(36 * var(--u));line-height:calc(44 * var(--u));font-weight:700;text-transform:uppercase;text-decoration:underline;text-underline-offset:.19em;color:var(--blue)} /* capitals, underline and blue like the menu's "ABOUT ME" */
@@ -194,7 +194,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ab-pic.hov{filter:drop-shadow(0 0 calc(16 * var(--u)) rgba(0,30,255,.45))} /* light highlight-blue glow on the hovered picture, following its shape */
 .ab-t{display:block;font-weight:700;margin-bottom:.12em}
 .ab-text{text-wrap:pretty} /* title above a picture's text, same size */
-.ab-hint{position:absolute;z-index:999;margin:0;left:calc(280 * var(--u));top:calc(231 * var(--u));width:calc(412 * var(--u));text-align:center;font-size:calc(24 * var(--u));line-height:calc(22.6 * var(--u));text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em;pointer-events:none}
+.ab-hint{position:absolute;z-index:999;margin:0;left:calc(216 * var(--u));top:calc(225 * var(--u));width:calc(540 * var(--u));text-align:center;font-size:calc(30.98 * var(--u));line-height:calc(37.6 * var(--u));text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em;pointer-events:none}
 .ab-pic{position:absolute;max-width:none;left:calc(var(--x) * var(--u));top:calc((var(--y) + 73) * var(--u));width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u));transform:rotate(var(--r));-webkit-user-drag:none;user-select:none;-webkit-tap-highlight-color:transparent;box-sizing:content-box;padding:calc(28 * var(--u));margin:calc(-28 * var(--u))}
 /* the clear padding gives the blue glow room to fade out: Safari / iPhone otherwise cut the glow off in a hard-edged box */
 .win-body{-webkit-tap-highlight-color:transparent}
