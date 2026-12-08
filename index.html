@@ -997,8 +997,10 @@ html{scrollbar-gutter:stable} /* opening the viewer locks scrolling; this keeps 
     if((isN||isP)&&shown!==id){buildCarousel(id);setTimeout(arrows,0);}
     shown=isN||isP?id:"";
     setTimeout(aimArrows,0);
-    if(location.hash==="#projects"&&home.hidden===false)return;window.scrollTo(0,0);}
-  document.getElementById("foot-projects").addEventListener("click",function(e){if(!home.hidden)return;e.preventDefault();location.hash="";setTimeout(function(){document.getElementById("projects").scrollIntoView();},0);});
+    if(location.hash==="#projects"&&home.hidden===false){setTimeout(goProjects,0);return;}window.scrollTo(0,0);}
+  // PROJECTS (footer): scroll so the filter row ("Graphic Design — Yes") sits 30px below the top of the screen
+  function goProjects(){var f=document.querySelector(".filters");window.scrollTo(0,Math.max(0,f.getBoundingClientRect().top+window.scrollY-30));}
+  document.getElementById("foot-projects").addEventListener("click",function(e){e.preventDefault();if(!home.hidden){goProjects();return;}location.hash="";setTimeout(goProjects,60);});
   window.addEventListener("hashchange",route); route();
 })();
 </script>
