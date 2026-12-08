@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lukas Urbsys — Graphic Designer &amp; Video Director</title>
+<meta name="description" content="Lukas Urbsys — graphic designer & video director based in Tokyo. Portfolio of motion, music video, fashion film and editorial work.">
+<meta name="author" content="Lukas Urbsys">
+<meta name="theme-color" content="#e4e4e4">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lukas Urbsys — Graphic Designer &amp; Video Director">
+<meta property="og:description" content="Lukas Urbsys — graphic designer & video director based in Tokyo. Portfolio of motion, music video, fashion film and editorial work.">
+<meta property="og:image" content="https://legendmetallukas.github.io/lukas-urbsys-portfolio/og-image.png">
+<meta property="og:url" content="https://legendmetallukas.github.io/lukas-urbsys-portfolio/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* base reset (what the Claude preview used to add around the page) */
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<style>
+/* Layout: Lukas's Figma "Mainpage" + "Projects NAFH" — grey top bar, hero, filter row, 3-column project wall with a floating overview panel, grey footer. Single light look, as designed. */
+:root{
+  --line:2.5px; /* every margin-to-margin line uses this thickness */
+  --ink:#111; --black:#000; --white:#fff;
+  --blue:#001eff; --grey:#e4e4e4; --bar:var(--grey); --foot:var(--grey); --panel:var(--grey); /* one background grey everywhere: the lightest of the three used before */
+  --card-line:#a7a7a7; --green:#5cf13a; --red:#e8262b; --ph:#ececec; --ph-line:#dcdcdc; --ph-text:#8a8a8a;
+  --serif:"Georgia Pro", Georgia, "Times New Roman", serif;
+  --gutter-l:max(30px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(30px, env(safe-area-inset-right, 0px));
+  --me-w:clamp(180px,16.5vw,282px); /* top portrait, 25% smaller than the Figma size */
+  --me-shift:-0.112; /* measured: puts the left edge of the face on the left margin */
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{overflow-x:clip;background:var(--white);color:var(--black);font-family:var(--serif);font-size:14px;line-height:1.25}
+a{color:var(--blue)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1728px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+@media (max-width:480px){:root{--gutter-l:max(20px, env(safe-area-inset-left, 0px));--gutter-r:max(20px, env(safe-area-inset-right, 0px))}}
+
+/* Placeholder image slots (real image shows on top once the file exists in assets/) */
+.ph{position:relative;margin:0;overflow:hidden;background:repeating-linear-gradient(135deg,var(--ph) 0 14px,var(--ph-line) 14px 15px);max-width:100%}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:8px;font-size:12px;color:var(--ph-text);letter-spacing:.02em}
+.ph img+span{display:none}
+[hidden]{display:none!important}
+.ph:has(img),.me .ph:has(img),.me-small .ph:has(img){background:none}
+.frame .ph img,.me .ph img,.me-small .ph img,.collage .ph img{object-fit:contain}
+.frame .ph:has(img){overflow:visible}
+
+/* Top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bar);font-size:23px} /* same size at every width */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bar)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:6px 10px;gap:16px} /* 2px more space below the text than above */
+.topbar a,.topbar button{font-weight:700;font-size:1em;line-height:1.15;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+
+/* Hero */
+.hero{padding-block:clamp(40px,6vw,96px) 0}
+.me{position:relative;width:var(--me-w);aspect-ratio:376/409;margin-left:calc(var(--me-w) * var(--me-shift, 0));display:block}
+.me .ph{position:absolute;left:14.2%;top:9.5%;width:71.6%;height:80.9%;transform:rotate(-22.7deg)}
+.me .face-hover{opacity:0;transition:opacity .15s}
+.me:hover .face-hover,.me:focus-visible .face-hover,.me:active .face-hover,.me.pressed .face-hover{opacity:1}
+.me .arrow{position:absolute;left:26.2%;top:-7.8%;width:63.2%;overflow:visible} /* tail starts at "me & about me", head points at the hair */
+.me .note{position:absolute;left:90%;top:17%;transform:rotate(66.44deg);transform-origin:left top;white-space:nowrap;font-size:clamp(12px,calc(1.4vw - 4px),20px)}
+.title-frame{display:flex;flex-direction:column;gap:7px;margin-top:-4px}
+.name{margin:0;font-weight:700;font-size:clamp(44px,calc(5.6vw - 4px),92px);line-height:.95}
+.hero .role{margin-top:calc(2px - .13 * clamp(44px,calc(5.6vw - 4px),92px))} /* pulls the subheading up by ~half the visible gap, scaled to the name size */
+.role{margin:2px 0 0;font-weight:400;font-size:clamp(24px,calc(3.5vw - 4px),56px);line-height:1.1;text-wrap:balance}
+.contacts{display:flex;flex-direction:column;font-size:clamp(16px,calc(1.85vw - 4px),28px);line-height:1.2}
+.contacts a{text-underline-offset:.14em;width:max-content;max-width:100%}
+.hero .contacts a[href^="mailto"]{margin-top:.036em}.hero .contacts a[href^="tel"]{margin-top:-.036em} /* measured: equal gaps between the three lines, counting the underline as part of its line */
+
+/* Filter row */
+.filters{position:relative;margin-top:clamp(54px,calc(9vw - 10px),145px);background:var(--foot);
+  --bl:calc(var(--gutter-l) + max(0px, (100vw - 1728px) / 2));--br:calc(var(--gutter-r) + max(0px, (100vw - 1728px) / 2));
+  margin-left:calc(-1 * var(--bl));margin-right:calc(-1 * var(--br));padding:10px var(--br) 10px var(--bl);display:flex;flex-wrap:wrap;gap:8px 40px} /* grey band runs to both window edges; text stays on the margin */
+/* the two lines run margin to margin and sit centred on the grey/white edge */
+.filters::before,.filters::after{content:"";position:absolute;left:var(--bl);right:var(--br);height:var(--line);background:var(--black)}
+.filters::before{top:calc(var(--line) / -2)}.filters::after{bottom:calc(var(--line) / -2)}
+.check{display:block;line-height:1.15;font-size:clamp(18px,calc(1.85vw - 4px),28px);text-align:left;white-space:nowrap}
+.check .yn{display:inline-block;min-width:1.7em;text-decoration:underline;text-underline-offset:3px} /* fixed width so Yes/No swap doesn't shift the next filter */
+
+/* Project wall */
+/* projects take 2/3 of the width between the margins; the hover preview sits in the last third */
+.wall{display:grid;grid-template-columns:minmax(0,calc(100% * 2 / 3)) minmax(0,1fr);gap:clamp(24px,3.6vw,62px);margin-top:37px;align-items:start}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:37px;align-items:start}
+.col{display:flex;flex-direction:column;min-width:0}
+.card{display:flex;flex-direction:column;gap:24px;margin-bottom:60px;text-decoration:none;color:inherit;min-width:0}
+.card[hidden]{display:none!important}
+.frame{position:relative;align-self:flex-start;padding:21px;border:4px solid var(--card-line);border-radius:17px;background:linear-gradient(180deg,#e1e1e1 0%,#f0f0f0 8%,#f7f7f7 90%,#d8d8d8 100%);filter:drop-shadow(6px 6px 3.5px rgba(0,0,0,.68));transition:filter .12s,transform .12s;transform-origin:right center;max-width:100%}
+.frame::before{content:"";position:absolute;inset:0;border-radius:13px;background:rgba(0,0,0,.09);opacity:0;transition:opacity .12s;pointer-events:none}
+.frame .ph img{transition:filter .12s}
+.card:hover .frame .ph img,.card:focus-visible .frame .ph img{filter:brightness(.93)} /* pictures dim along with the fill */
+.frame .ph{width:288px;max-width:100%}
+/* Homepage wall: cards fill their column (the wall is 3/4 of the page) */
+#cols .frame{align-self:stretch}
+#cols{gap:20px}
+#cols .card{margin-bottom:30px;gap:8px} /* space below is margin, so it doesn't count as hovering the project */
+/* buttons 40% smaller than checkpoint #1, same 20px spacing: padding, corners and shadow scaled with them */
+#cols[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+#cols[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* homepage projects and the project-page carousel share one look */
+#cols .frame{padding:clamp(10px,6.5%,21px)}
+#more-row .frame{padding:13px}
+#cols .frame,#more-row .frame{border-width:3px;border-radius:11px;filter:drop-shadow(4px 4px 2px rgba(0,0,0,.68))}
+#cols .frame::before,#more-row .frame::before{border-radius:8px}
+#cols .card:hover .frame,#cols .card:focus-visible .frame,#more-row .card:hover .frame,#more-row .card:focus-visible .frame{filter:drop-shadow(2.85px 2.85px 1.45px rgba(0,30,255,.6))}
+#cols .desc .t,#cols .desc .k,#more-row .desc .t,#more-row .desc .k{font-size:14px}
+#cols .desc .r,#cols .desc .y,#more-row .desc .r,#more-row .desc .y{font-size:12px}
+#cols .frame .ph{width:100%}
+.card:hover .frame,.card:focus-visible .frame{transform:scale(.994);filter:drop-shadow(4.4px 4.4px 2.5px rgba(0,30,255,.6))}
+.card:hover .frame::before,.card:focus-visible .frame::before{opacity:1}
+.card:active .frame{transform:scale(.99)}
+/* touch screens: no sticky hover (iPhone keeps "hover" after a tap, which smeared the shadow); a tap just darkens the button for a moment */
+.card{-webkit-tap-highlight-color:transparent}
+@media (hover:none){
+  .card:hover .frame,#cols .card:hover .frame,#more-row .card:hover .frame,.card:active .frame,#cols .card:active .frame,#more-row .card:active .frame{transform:none;filter:drop-shadow(4px 4px 2px rgba(0,0,0,.68))}
+  .card:hover .frame::before{opacity:0}
+  .card:hover .frame .ph img{filter:none}
+  .card:active .frame::before{opacity:1}
+}
+.desc{padding-left:5px;display:flex;flex-direction:column}
+.desc .t{font-weight:700;font-size:18px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.desc .k{font-weight:700;font-size:18px;color:var(--ink)}
+.desc .r,.desc .y{font-size:14px;color:var(--ink)}
+.card:not([href]){cursor:default}
+/* projects without a page yet (Puff-puff Fritelle): always greyed out, with "Coming Soon" in white on top */
+.soon-tag{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;font-weight:700;font-size:clamp(16px,1.5vw,24px);color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.35);pointer-events:none}
+.card.soon .frame::before,.card.soon:hover .frame::before{opacity:1;background:rgba(0,0,0,.28)}
+.card.soon .frame .ph img,.card.soon:hover .frame .ph img{filter:grayscale(.6) brightness(.9);opacity:.5} /* a little colour left */
+/* always looks hovered: the blue hover shadow and the slight shrink of a hovered button */
+.card.soon .frame,.card.soon:hover .frame{filter:drop-shadow(4.4px 4.4px 2.5px rgba(0,30,255,.6));transform:scale(.994)}
+#cols .card.soon .frame,#cols .card.soon:hover .frame,#more-row .card.soon .frame,#more-row .card.soon:hover .frame{filter:drop-shadow(2.85px 2.85px 1.45px rgba(0,30,255,.6));transform:scale(.994)}
+.overview{visibility:hidden;opacity:0;transition:opacity .15s,visibility 0s .15s;position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);background:var(--panel);border:5px solid var(--blue);box-shadow:5px 4px 16px rgba(0,0,0,.8);min-height:324px;padding:17px 22px;margin-top:3px}
+.overview.show{visibility:visible;opacity:1;transition:opacity .15s}
+.overview.vid{padding:0;min-height:0;border:0;--grow:min(30px,max(0px,calc(3.6vw - 16px)));width:calc(100% + var(--grow));margin-left:calc(-1 * var(--grow));box-shadow:none;filter:drop-shadow(6px 6px 3.5px rgba(0,0,0,.68))}
+/* a project with a preview shows only the video: no text, no blue border, 30px wider (grown into the gap on its left, less on narrow screens so it never touches the buttons), with the buttons' drop shadow */
+.overview .pv{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#111}
+.overview h2{margin:0 0 6px;font-size:clamp(24px,calc(2.3vw - 4px),36px);font-weight:400;line-height:1.15}
+.overview .meta{font-weight:700;font-size:18px}
+.overview .role{font-size:16px;margin:0}
+.overview .hint{margin-top:18px;font-size:12px}
+@media (max-width:720px){.wall{grid-template-columns:1fr}.overview{display:none}}
+
+/* Footer */
+/* Footer: grey band starts 100px above the name; name sits on the right margin; PROJECTS lines up with the name's left edge */
+.foot{position:relative;margin-top:24px;background:var(--foot);--name-size:clamp(40px,7.9vw,136px);
+  --foot-h:calc(130px + var(--name-size) * .9);                 /* 100px above the name + name + 30px below */
+  --pr-h:calc((var(--foot-h) - 14px) / .741 * .6);              /* the face fills .741 of its box; .6 = 40% smaller than filling the footer height */
+  --pr-w:calc(var(--pr-h) * 294 / 308)}
+/* footer top line: only between the margins, centred on the grey/white edge */
+.foot::before{content:"";position:absolute;z-index:1;top:calc(var(--line) / -2);height:var(--line);background:var(--black);left:calc(var(--gutter-l) + max(0px, (100% - 1728px) / 2));right:calc(var(--gutter-r) + max(0px, (100% - 1728px) / 2))}
+.foot .wrap{display:flex;justify-content:flex-end;align-items:flex-end;flex-wrap:wrap;gap:12px 0;padding-block:0 30px}
+.foot .me-small{position:relative;display:block;flex:none;width:var(--pr-w);height:var(--pr-h);
+  margin:calc(var(--pr-h) * -1) calc(10px - var(--pr-w) * .135 - var(--l-lsb, calc(var(--name-size) * .016))) calc(var(--name-base, calc(var(--name-size) * .1)) - var(--pr-h) * .136) 0} /* measured: face edge sits .135 in from the box's right, chin .136 up from its bottom; --name-base/--l-lsb come from the font (script) */
+.me-small .face-hover{opacity:0;transition:opacity .15s}
+.me-small:hover .face-hover,.me-small:focus-visible .face-hover,.me-small:active .face-hover,.me-small.pressed .face-hover{opacity:1}
+/* touch screens: no hover face, so iPhone opens About Me on the first tap (the face swaps as it opens) */
+@media (hover:none){.me:hover .face-hover,.me-small:hover .face-hover{opacity:0}.me:active .face-hover,.me-small:active .face-hover,.me.pressed .face-hover,.me-small.pressed .face-hover{opacity:1}}
+.foot .me-small .ph{position:absolute;left:16.6%;top:10.9%;width:66.8%;height:78.4%;transform:rotate(31.8deg)}
+.foot-text{width:max-content;max-width:100%;display:flex;flex-direction:column}
+.foot-row{width:0;min-width:100%;min-height:100px;display:flex;justify-content:space-between;align-items:flex-end;align-items:last baseline;gap:8px 32px;padding-bottom:10px} /* PROJECTS and the (last) contact line share one baseline */
+.foot-row .projects{font-weight:700;font-size:clamp(14px,calc(1.85vw - 8px),24px);line-height:1;padding-left:calc(var(--name-size) * .035)}
+.foot-contacts{display:flex;justify-content:flex-end;gap:4px 28px}
+.foot-contacts a{flex:none;white-space:nowrap;font-size:clamp(10px,calc(1.4vw - 6px),18px);line-height:1.2}
+.foot-row.stack .foot-contacts{flex-direction:column;align-items:flex-end;gap:2px}
+.big{margin:0 calc(var(--name-size) * -.04) 0 0;font-weight:700;font-size:var(--name-size);line-height:.9;white-space:nowrap} /* negative right margin pulls the S's built-in side space out so the ink meets the margin */
+@media (max-width:720px){.foot{--name-size:calc((100vw - 2 * var(--gutter-l)) / 10.4);--pr-h:calc(var(--name-size) * 2.3)}.foot .wrap{flex-wrap:nowrap}} /* narrow: name and face shrink together so the face always stays attached to the name */
+
+/* About Me window */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(17,17,17,.55);display:grid;place-items:center;padding:max(16px, env(safe-area-inset-top,0px)) var(--gutter-r) max(16px, env(safe-area-inset-bottom,0px)) var(--gutter-l)}
+/* About pop-up, from Figma "Pop up me" all-white version (frame 239:372, 1038 x 1071), shown at most 600 wide; --u is one Figma pixel.
+   Grey frame 17 / 16 / 17 / 19 around one white sheet; "About Me" and "close" sit on the white; by default only the hint shows,
+   hovering a picture shows its titled text (the face shows the bio, "Me"). */
+.win{--u:calc(100cqw / 1038);container-type:inline-size;position:relative;flex:none;width:min(600px,100%,calc((100dvh - 32px) * 1038 / 1071));aspect-ratio:1038/1071;outline:none}
+.win-in{position:absolute;inset:0;border:calc(4 * var(--u)) solid #858585;border-radius:calc(15 * var(--u));background:#d9d9d9;box-shadow:0 0 calc(72 * var(--u)) #000}
+.win-paper{position:absolute;left:calc(13 * var(--u));top:calc(12 * var(--u));width:calc(1004 * var(--u));height:calc(1036 * var(--u));background:var(--white);overflow:hidden}
+.win-head h2{position:absolute;z-index:1000;margin:0;left:calc(20 * var(--u));top:calc(12 * var(--u));font-size:calc(36 * var(--u));line-height:calc(44 * var(--u));font-weight:700;text-transform:uppercase;text-decoration:underline;text-underline-offset:.19em;color:var(--blue)} /* capitals, underline and blue like the menu's "ABOUT ME" */
+.win .close{position:absolute;z-index:1000;right:calc(24 * var(--u));top:calc(12 * var(--u));font:inherit;font-size:calc(36 * var(--u));line-height:calc(44 * var(--u));color:var(--black);background:none;border:0;padding:0 calc(2 * var(--u));cursor:pointer;text-underline-offset:.12em;text-decoration-thickness:.06em}
+.win .close:hover{text-decoration:underline}
+.win-body{position:absolute;inset:0}
+.ab-text{position:absolute;margin:0;left:calc(108 * var(--u));top:calc(139 * var(--u));width:calc(810 * var(--u));font-size:calc(30.98 * var(--u));line-height:calc(37.6 * var(--u))}
+.ab-pic.hov{filter:drop-shadow(0 0 calc(16 * var(--u)) rgba(0,30,255,.45))} /* light highlight-blue glow on the hovered picture, following its shape */
+.ab-t{display:block;font-weight:700;margin-bottom:.12em}
+.ab-text{text-wrap:pretty} /* title above a picture's text, same size */
+.ab-hint{position:absolute;z-index:999;margin:0;left:calc(280 * var(--u));top:calc(231 * var(--u));width:calc(412 * var(--u));text-align:center;font-size:calc(24 * var(--u));line-height:calc(22.6 * var(--u));text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em;pointer-events:none}
+.ab-pic{position:absolute;max-width:none;left:calc(var(--x) * var(--u));top:calc((var(--y) + 73) * var(--u));width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u));transform:rotate(var(--r));-webkit-user-drag:none;user-select:none;-webkit-tap-highlight-color:transparent;box-sizing:content-box;padding:calc(28 * var(--u));margin:calc(-28 * var(--u))}
+/* the clear padding gives the blue glow room to fade out: Safari / iPhone otherwise cut the glow off in a hard-edged box */
+.win-body{-webkit-tap-highlight-color:transparent}
+.ab-top,.ab-col{position:absolute;inset:0}
+/* Phones: Figma "About Me" phone frame (pop-up 364 x 569 in a 393-wide iPhone 16 frame), scaled to the phone's width; --u is one Figma pixel there.
+   White sheet 10 / 11 / 10 / 11 inside the grey; pictures use their own phone positions (--mx/--my/--mw/--mh, from the white sheet's corner) and angles (--mr). */
+@media (max-width:480px){
+  #about.scrim{padding-left:0;padding-right:0}
+  .win{--u:calc(100cqw / 364);width:min(calc(100vw * 364 / 393),calc((100dvh - 32px) * 364 / 556));aspect-ratio:364/556}
+  .win-in{border-width:calc(4 * var(--u));border-radius:calc(15 * var(--u));box-shadow:0 0 calc(40 * var(--u)) #000}
+  .win-paper{left:calc(6 * var(--u));top:calc(7 * var(--u));width:calc(344 * var(--u));height:calc(534 * var(--u))}
+  .win-head h2{left:calc(3 * var(--u));top:calc(4 * var(--u) + 10px);font-size:calc(16 * var(--u));line-height:calc(21 * var(--u))}
+  .win .close{right:calc(3 * var(--u));top:calc(4 * var(--u) + 10px);font-size:calc(16 * var(--u));line-height:calc(21 * var(--u))}
+  .ab-text{left:calc(16 * var(--u));top:calc(34 * var(--u) + 10px);width:calc(312 * var(--u));font-size:calc(15 * var(--u));line-height:calc(19 * var(--u))}
+  .ab-hint{left:calc(73 * var(--u));top:calc(90 * var(--u));width:calc(197 * var(--u));font-size:calc(15 * var(--u));line-height:calc(19 * var(--u))} /* same size as the picture texts */
+  .ab-pic{object-fit:cover;left:calc(var(--mx) * var(--u));top:calc(var(--my) * var(--u));width:calc(var(--mw) * var(--u));height:calc(var(--mh) * var(--u));transform:rotate(var(--mr))}
+}
+
+/* NAFH project page */
+.p-head{padding-block:18px 0}
+.p-head .name{font-size:clamp(52px,calc(5.6vw - 4px),92px);text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.08em}
+.p-head .role{margin-top:.22em} /* keeps the subheading clear of the title's underline */
+/* Project intro: About, Concept, Team read top to bottom on the left; the inspiration collage sits on the right */
+.intro{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(384px,40.8vw,708px);gap:24px 40px;margin-top:clamp(40px,6vw,96px);align-items:start;padding-bottom:28px}
+.intro-text{display:flex;flex-direction:column;gap:clamp(22px,2.2vw,34px);max-width:40em}
+@media (min-width:1101px){.intro-text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,2.6vw,48px);max-width:none}.intro-text{align-items:start}.intro-text>div:nth-child(2){grid-column:2;grid-row:1/span 2}.intro-text>div:nth-child(3){grid-column:1}} /* wide: About and Concept side by side, Team under About, as in Figma */
+.intro h3{margin:0 0 3px;font-size:clamp(16px,calc(1.5vw - 4px),22px);font-weight:700;letter-spacing:.01em;line-height:1.2} /* 3px between heading and its paragraph */
+.intro p{margin:0;font-size:clamp(14px,calc(1.3vw - 4px),18px);line-height:1.45;--lh:1.45em;max-width:38em;text-wrap:pretty}
+.collage{position:relative;width:min(708px,100%);aspect-ratio:590/563;max-width:100%;justify-self:end}
+.collage>*{position:absolute}
+.collage .ph{box-shadow:0 4px 4px rgba(0,0,0,.25)}
+.collage .inspo{font-size:clamp(14px,calc(1.3vw - 4px),18px);white-space:nowrap} /* same size as the About/Concept text */
+@media (max-width:720px){.intro{grid-template-columns:minmax(0,60%) minmax(0,1fr);column-gap:10px}.intro-text{max-width:none}.collage{grid-column:2;grid-row:1;justify-self:end;width:min(100%,211px);margin-top:0}.collage .inspo{font-size:12px}} /* narrow: text keeps 60% on the left, the inspo pictures sit on the right from the top of the role line; "some inspo" sits in the gap just left of them */
+@media (max-width:480px){.intro{grid-template-columns:minmax(0,1fr) minmax(0,3.3fr);row-gap:22px;column-gap:10px}.intro-text{display:contents}.intro-text>div{grid-column:1/-1;max-width:none}.intro-text>div:last-child{max-width:none;grid-column:1;grid-row:3}.collage{grid-column:2;grid-row:3;justify-self:end;width:min(100%,359px)}} /* phone: pictures drop to the bottom, beside Team (as at checkpoint #3) */
+.rule{border:0;border-top:var(--line) solid var(--black);margin:0}
+/* lines between white and grey sit centred on the edge: half on each colour */
+.rule-wrap{position:relative;z-index:1}
+.rule.to-grey{margin-bottom:calc(var(--line) / -2)}
+.rule.from-grey{margin-top:calc(var(--line) / -2)}
+.gallery-band{background:var(--bar)}
+.gallery-band .wrap{padding-block:63px 0}
+.g-row{display:grid;grid-template-columns:minmax(0,962px) minmax(0,309px);gap:10px;margin-bottom:11px}
+.g-pair{display:grid;grid-template-columns:481fr 471fr;gap:10px}
+.cap{font-size:12px;line-height:1.3;display:flex;flex-direction:column;gap:6px;padding-top:2px}
+.cap span{display:flex;gap:8px}
+.cap b{font-weight:400}
+.logo-box{background:var(--white);aspect-ratio:962/461;display:grid;place-items:center}
+.logo-box .ph{width:77%;aspect-ratio:740/325}
+.thanks{text-align:center;font-size:18px;padding-block:130px 20px;margin:0}
+/* each picture also carries its own caption; on narrow screens that one shows, starting at the picture's left edge */
+.g-item{min-width:0;display:flex;flex-direction:column}
+.cap-i{display:none;margin:5px 0 3px;font-size:12px;line-height:1.3;gap:8px}
+.cap-i b{font-weight:400}
+.g-row.single .cap span,.g-row.single .cap-i{gap:4px} /* single picture/video: tighter space after the number */
+@media (max-width:720px){.g-row{grid-template-columns:1fr;gap:0}.g-row>.cap{display:none}.cap-i{display:flex}.thanks{padding-block:110px 15px}}
+.more h2{font-weight:400;font-size:clamp(28px,calc(3.5vw - 12px),48px);margin:56px 0 20px}
+.more h2 a{text-underline-offset:6px}
+.more-head{margin:56px 0 20px}
+.more-head h2{margin:0}
+.arrows{display:flex;gap:8px;justify-content:flex-end;margin:4px 0 40px}
+.arrow-btn{padding:8px;display:grid;place-items:center;color:var(--black)}
+.arrow-btn svg{width:28px;height:14px;overflow:visible}
+.arrow-btn:hover:not(:disabled){color:var(--blue)}
+.arrow-btn:disabled{opacity:.25;cursor:default}
+.more .row{display:flex;gap:20px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 12px 8px 2px;scrollbar-width:none}
+.more .row::-webkit-scrollbar{display:none}
+.more .row{cursor:grab}.more .row.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}.more .row.gliding{scroll-snap-type:none;scroll-behavior:auto}.more .row.dragging .card{pointer-events:none}
+.more .row{position:relative;--bleed:calc(var(--gutter-r) + max(0px, (100vw - 1728px) / 2));--bleed-l:calc(var(--gutter-l) + max(0px, (100vw - 1728px) / 2));margin-right:calc(-1 * var(--bleed));padding-right:var(--bleed);margin-left:calc(-1 * var(--bleed-l));padding-left:calc(var(--bleed-l) + 2px);scroll-padding-left:var(--bleed-l)} /* runs out to both window edges; the first card still starts on the margin */
+.more .card{flex:0 0 auto;width:auto;max-width:220px;gap:8px;margin-bottom:12px;scroll-snap-align:start}
+.more .frame .ph{max-width:none}
+
+.back{font-size:16px;display:inline-block;margin-top:20px}
+/* small tablets (481-720px): 13px paragraphs */
+@media (min-width:481px) and (max-width:720px){.intro p{font-size:13px;line-height:17px;--lh:17px}}
+/* paragraph leading: tablet / small laptop 19px, desktop 23px */
+@media (min-width:721px) and (max-width:1100px){.intro p{line-height:19px;--lh:19px;max-width:min(calc(100% - 30px), calc(38em - 30px))}} /* small laptop: paragraph box 30px narrower */
+@media (max-width:480px){.intro p{line-height:19px;--lh:19px}#cols{gap:12px}.more .row{gap:12px}#more-row{--car-s:.8}#more-row .frame{padding:10px}.intro-text>div:last-child p{font-size:12px;line-height:16px;--lh:16px}} /* phone: 12px between projects side by side; carousel buttons 20% smaller */
+@media (min-width:1101px){.intro p{line-height:20px;--lh:20px}}
+@media (min-width:721px){.intro{grid-template-columns:minmax(0,1fr) clamp(211px,22.44vw,389px)}.collage{width:min(389px,100%)}} /* small laptop and desktop: inspo collage grows smoothly from 211px to 389px */
+@media (min-width:1101px){.intro{grid-template-columns:minmax(0,1fr) clamp(211px,21.32vw,370px)}.collage{width:min(370px,100%)}} /* desktop: inspo collage 5% smaller */
+/* NAFH: its pictures sit in a smaller part of the collage, so the whole collage is 50% bigger */
+@media (min-width:481px) and (max-width:720px){#view-nafh .collage{width:min(100%,316px)}}
+@media (min-width:721px){#view-nafh .intro{grid-template-columns:minmax(0,1fr) clamp(316px,33.66vw,584px)}#view-nafh .collage{width:min(584px,100%)}}
+@media (min-width:1101px){#view-nafh .intro{grid-template-columns:minmax(0,1fr) clamp(316px,31.98vw,555px)}#view-nafh .collage{width:min(555px,100%)}}
+/* KINEM: inspo collage 25% bigger */
+@media (max-width:480px){#view-proj .collage.k-kinem{width:min(100%,390px)}}
+@media (min-width:481px) and (max-width:720px){#view-proj .collage.k-kinem{width:min(100%,264px)}}
+@media (min-width:721px){#view-proj .intro.k-kinem{grid-template-columns:minmax(0,1fr) clamp(264px,28.05vw,486px)}#view-proj .collage.k-kinem{width:min(486px,100%)}}
+@media (min-width:1101px){#view-proj .intro.k-kinem{grid-template-columns:minmax(0,1fr) clamp(264px,26.65vw,463px)}#view-proj .collage.k-kinem{width:min(463px,100%)}}
+/* Sissi: inspo collage 50% bigger */
+@media (max-width:480px){#view-proj .collage.k-sissi{width:min(100%,468px)}}
+@media (min-width:481px) and (max-width:720px){#view-proj .collage.k-sissi{width:min(100%,316px)}}
+@media (min-width:721px){#view-proj .intro.k-sissi{grid-template-columns:minmax(0,1fr) clamp(316px,33.66vw,584px)}#view-proj .collage.k-sissi{width:min(584px,100%)}}
+@media (min-width:1101px){#view-proj .intro.k-sissi{grid-template-columns:minmax(0,1fr) clamp(316px,31.98vw,555px)}#view-proj .collage.k-sissi{width:min(555px,100%)}}
+/* Saknys: inspo collage 20% bigger */
+@media (max-width:480px){#view-proj .collage.k-saknys{width:min(100%,374px)}}
+@media (min-width:481px) and (max-width:720px){#view-proj .collage.k-saknys{width:min(100%,253px)}}
+@media (min-width:721px){#view-proj .intro.k-saknys{grid-template-columns:minmax(0,1fr) clamp(253px,26.93vw,467px)}#view-proj .collage.k-saknys{width:min(467px,100%)}}
+@media (min-width:1101px){#view-proj .intro.k-saknys{grid-template-columns:minmax(0,1fr) clamp(253px,25.58vw,444px)}#view-proj .collage.k-saknys{width:min(444px,100%)}}
+/* phones up to 460px: smaller titles and a smaller top menu */
+@media (max-width:460px){.topbar{font-size:15px}.p-head .name{font-size:38px}.hero .name{font-size:38px}.hero .role{margin-top:calc(2px - .13 * 38px)}}
+/* phones 360-480px: bigger footer links (the name stays as it is) */
+@media (min-width:360px) and (max-width:480px){.foot-row .projects{font-size:16px}.foot-contacts a{font-size:12px}}
+/* picture viewer */
+.gallery-band figure.ph{cursor:zoom-in}
+@media (max-width:480px){.gallery-band figure.ph{cursor:default}}
+.lb-media{cursor:zoom-out}
+.lb{position:fixed;inset:0;z-index:55;display:grid;justify-items:center;align-items:start;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;background:rgba(17,17,17,.6);
+  padding:max(16px, env(safe-area-inset-top,0px)) var(--gutter-r) max(16px, env(safe-area-inset-bottom,0px)) var(--gutter-l); /* never wider than the page margins */
+  opacity:0;transition:opacity .2s}
+.lb.show{opacity:1}
+.lb-box{margin-bottom:16px;width:min(1180px,100%,calc((100vh - 180px) * 1.778 + 20px));width:min(1180px,100%,calc((100dvh - 180px) * 1.778 + 20px));transform:none}
+html{scrollbar-gutter:stable} /* opening the viewer locks scrolling; this keeps the page from shifting when the scrollbar goes away */
+.lb-box:focus{outline:none}
+.lb-media{height:calc(100vh - 170px);height:calc(100dvh - 170px);display:flex;align-items:flex-end;justify-content:center} /* fixed-size stage: the picture sits on the caption strip, so the buttons never move */
+.lb-media img,.lb-media video{display:block;max-width:100%;max-height:100%;width:auto;height:auto;box-sizing:border-box;padding:10px 10px 0;background:var(--grey)} /* 10px grey margin on top, left and right */
+.lb-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:10px 10px 8px;background:var(--grey)} /* 10px between the picture and the caption, same as the frame */
+.lb-cap{margin:0;font-size:14px;line-height:19px;display:flex;gap:6px;max-width:60ch;margin-top:-4px}
+.lb-cap b{font-weight:400}
+.lb-nav{display:flex;align-items:center;gap:2px;flex:none;margin:-10px 0 -6px}
+.lb-x{width:34px;height:34px;display:grid;place-items:center;color:var(--black)}
+.lb-x svg{width:16px;height:16px}
+.lb-x:hover{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.lb,.lb-box{transition:none}}
+@media (min-width:481px){.lb-box{width:calc(100vw - var(--gutter-l) - var(--gutter-r));max-width:1668px}} /* viewer strip runs from margin to margin */
+#hero-name{cursor:pointer}
+/* loading screen */
+#loader{position:fixed;inset:0;z-index:80;background:var(--white);overflow:hidden;display:grid;place-items:center;padding:0 var(--gutter-r) 0 var(--gutter-l);transition:opacity .5s ease}
+#loader.out{opacity:0;pointer-events:none}
+.ld-name{position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:stretch;font-weight:700;font-size:clamp(44px,calc(5.6vw - 4px),92px);line-height:.95;color:var(--black);cursor:default;transition:color .25s}
+.ld-text{white-space:nowrap;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em;text-decoration-color:transparent;transition:text-decoration-color .25s}
+#loader.ready .ld-name{color:var(--blue);cursor:pointer}
+#loader.ready .ld-text{text-decoration-color:var(--blue)} /* the underline fades in together with the blue (same .25s), like a link */
+#loader.ready .ld-name:hover{opacity:.85}
+@media (max-width:460px){.ld-name{font-size:38px}}
+@media (max-width:359px){.ld-name{font-size:31px}}
+.ld-face{position:absolute;left:0;top:0;z-index:2;width:clamp(130px,15vw,220px);aspect-ratio:731/900;will-change:transform;opacity:0;transition:opacity .3s;pointer-events:none}
+.ld-face.on{opacity:1} /* appears once the first face has loaded */
+.ld-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ld-face img{opacity:0}.ld-face img.cur{opacity:1} /* one face at a time: the next one in line at every hit, then round again */
+@media (prefers-reduced-motion:reduce){#loader,.ld-name,.ld-face{transition:none}}
+/* design helper: current window width and which layout is showing */
+/* Project pages built from data: same system as NAFH */
+.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph:has(video){background:#d9d9d9}
+/* the one video with sound waits for a press; then it plays with its own controls */
+.gallery-band figure.ph.sound{cursor:pointer}
+.ph.sound .play{position:absolute;left:50%;top:50%;width:clamp(56px,7vw,84px);aspect-ratio:1;transform:translate(-50%,-50%);border:0;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;transition:background .15s,transform .15s;-webkit-tap-highlight-color:transparent}
+.ph.sound .play svg{width:44%;height:44%;fill:currentColor;margin-left:6%}
+.ph.sound:hover .play{background:#0018cc;transform:translate(-50%,-50%) scale(1.05)}
+.ph.sound.on .play{display:none}
+.collage .ph.ns{box-shadow:none}
+.collage svg{overflow:visible}
+.collage>svg:not(.aim){display:none} /* the Figma arrows are replaced by one drawn by script */
+.collage>svg.aim{display:none} /* no arrow: "some inspo" sits right beside the pictures */
+.collage .inspo{transform-origin:center}
+.g-head{margin:52px 0 14px;font-size:clamp(16px,calc(1.5vw - 4px),22px);font-weight:700;line-height:1.2}
+.gallery-band .wrap>.g-head:first-child{margin-top:0}
+.team-list{white-space:pre-line}
+/* Team: each name is its own line; a name that wraps keeps its lines tight (font size + 1px), while names keep the normal leading between them */
+.team-line{display:block;line-height:calc(1em + 1px);padding-block:calc((var(--lh) - 1em - 1px) / 2)}
+</style>
+
+<!-- Loading screen #4 (no underline): the name sits still while the head bounces around like the DVD logo,
+     swapping faces whenever it hits a wall or the name; when loaded the name turns blue and is pressed to enter -->
+<div id="loader" role="dialog" aria-modal="true" aria-label="Loading Lukas Urbsys portfolio">
+  <button type="button" class="ld-name" id="ld-enter" disabled><span class="ld-text">LUKAS URBSYS</span></button>
+  <div class="ld-face" id="ld-face" aria-hidden="true"><img class="cur" src="assets/ld-face-1.webp" alt="" fetchpriority="high"><img src="assets/ld-face-2.webp" alt=""><img src="assets/ld-face-3.webp" alt=""><img src="assets/ld-face-4.webp" alt=""><img src="assets/ld-face-5.webp" alt=""><img src="assets/ld-face-6.webp" alt=""></div>
+</div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="#">LUKAS URBSYS</a>
+    <button type="button" class="open-about" id="top-about">ABOUT ME</button>
+  </div>
+</header>
+
+<!-- ============ MAIN PAGE ============ -->
+<main id="view-home">
+  <section class="hero wrap">
+    <button type="button" class="me open-about" id="hero-me" aria-label="Open About Me">
+      <figure class="ph"><img src="assets/portrait.webp" alt="Portrait of Lukas Urbsys"><span>Portrait</span></figure>
+      <figure class="ph face-hover"><img src="assets/portrait-hover.webp" alt=""><span>Portrait (hover)</span></figure>
+      <svg class="arrow" viewBox="0 0 180 82" aria-hidden="true"><path d="M176 74C166 22 112 2 66 4 36 6 14 22 8 52M8 52l-6-14M8 52l12-9" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="note">me &amp; about me</span>
+    </button>
+    <div class="title-frame">
+      <div>
+        <h1 class="name" id="hero-name" role="button" tabindex="0" title="Replay the intro">LUKAS URBSYS</h1>
+        <p class="role">Graphic designer &amp; Video Director</p>
+      </div>
+      <div class="contacts">
+        <span>based in Tokyo, Japan</span>
+        <a href="mailto:lukasurbsys@gmail.com">lukasurbsys@gmail.com</a>
+        <a href="tel:+37060553823">+37060553823</a>
+      </div>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" class="check" id="f-graphic" data-cat="graphic" aria-pressed="true">Graphic Design — <span class="yn">Yes</span></button>
+      <button type="button" class="check" id="f-video" data-cat="video" aria-pressed="true">Video Projects — <span class="yn">Yes</span></button>
+    </div>
+
+    <div class="wall" id="projects">
+      <div class="cols" id="cols"></div>
+      <aside class="overview" id="overview" aria-live="polite"></aside>
+    </div>
+  </section>
+</main>
+
+<!-- ============ NAFH PROJECT PAGE ============ -->
+<main id="view-nafh" hidden>
+  <section class="p-head wrap">
+    <h1 class="name">NAFH</h1>
+    <p class="role">Graphic &amp; Motion designer</p>
+
+    <div class="intro">
+      <div class="intro-text">
+        <div>
+          <h3>About</h3>
+          <p>Not a Frat House is a creative production house that works across all kinds of mediums. They connect artists, but they also do the creative work themselves. They asked us to make a video introducing who they are.</p>
+        </div>
+        <div>
+          <h3>Concept</h3>
+          <p>We wanted to pack the video with as many different mediums as we could. They work with loads of different creatives, but what really sets them apart is how many mediums they cover. Their stickman changes with every artist they team up with, so it was the obvious choice for our main character.</p>
+        </div>
+        <div>
+          <h3>Team</h3>
+          <p><span class="team-line">Lukas Urbsys</span><span class="team-line">Kate Katruk</span></p>
+        </div>
+      </div>
+      <div class="collage" aria-label="Inspiration collage">
+        <figure class="ph" style="left:54.9%;top:0;width:26.9%;height:41.2%;transform:rotate(-2.93deg)"><img src="assets/nafh-inspo-1.webp" alt=""><span>Inspo 1</span></figure>
+        <figure class="ph" style="left:73.6%;top:23.4%;width:26.4%;height:45.3%;mix-blend-mode:multiply;box-shadow:none"><img src="assets/nafh-inspo-2.webp" alt=""><span>Inspo 2</span></figure>
+        <figure class="ph" style="left:47.5%;top:39.4%;width:28.1%;height:41%;transform:rotate(-21.39deg)"><img src="assets/nafh-stopmotion.gif" alt=""><span>Stop-motion GIF</span></figure>
+        <figure class="ph" style="left:36.1%;top:54.5%;width:43.4%;height:45.5%;box-shadow:none;background:none"><img src="assets/nafh-inspo-3.webp" alt=""><span>Inspo 3</span></figure>
+        <svg style="left:20.6%;top:63.2%;width:26%;overflow:visible" viewBox="0 0 150 100" aria-hidden="true"><path d="M6 92C40 98 96 82 132 30M132 30l-14 4M132 30l2 15" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="inspo" style="left:0.3%;top:80%;transform:rotate(-10.55deg)">some inspo</span>
+      </div>
+    </div>
+  </section>
+  <div class="wrap rule-wrap"><hr class="rule to-grey"></div>
+
+  <section class="gallery-band">
+    <div class="wrap">
+      <div class="g-row">
+        <figure class="ph" style="aspect-ratio:962/461;background:#fff"><img src="assets/nafh-logo.webp" alt="Not a Frat House logo"><span>Client logo</span></figure>
+        <div class="cap"><span>1.<b>Logo of the Client</b></span></div>
+      </div>
+      <div class="g-row">
+        <div class="g-pair" style="grid-template-columns:1fr 1fr">
+          <figure class="ph" style="aspect-ratio:16/9"><video src="assets/nafh-seq-stickman.mp4" muted loop playsinline preload="metadata" aria-label="Stickman sequence"></video></figure>
+          <figure class="ph" style="aspect-ratio:16/9"><video src="assets/nafh-seq-film.mp4" muted loop playsinline preload="metadata" aria-label="Film sequence"></video></figure>
+        </div>
+        <div class="cap"><span>2.<b>Still - Printed and handrawn</b></span><span>3.<b>Still - handrawn and scanned</b></span></div>
+      </div>
+      <div class="g-row">
+        <div class="g-pair" style="grid-template-columns:481fr 476fr">
+          <figure class="ph" style="aspect-ratio:481/268"><img src="assets/nafh-still-4.webp" alt=""><span>Still 4</span></figure>
+          <figure class="ph" style="aspect-ratio:16/9"><video src="assets/nafh-seq-film2.mp4" muted loop playsinline preload="metadata" aria-label="Film strip sequence"></video></figure>
+        </div>
+        <div class="cap"><span>4.<b>Still - digital drawing</b></span><span>5.<b>Still - Vector graphics</b></span></div>
+      </div>
+      <div class="g-row">
+        <div class="g-pair" style="grid-template-columns:475fr 470fr">
+          <figure class="ph" style="aspect-ratio:16/9"><video src="assets/nafh-seq-hand.mp4" muted loop playsinline preload="metadata" aria-label="Hand sequence"></video></figure>
+          <figure class="ph" style="aspect-ratio:470/267"><img src="assets/nafh-still-7.webp" alt=""><span>Still 7</span></figure>
+        </div>
+        <div class="cap"><span>6.<b>Still - Physical visual</b></span><span>7.<b>Still - Object composition</b></span></div>
+      </div>
+      <div class="g-row">
+        <figure class="ph sound" style="aspect-ratio:16/9"><video src="assets/nafh-brand.mp4" poster="assets/nafh-brand-poster.webp" playsinline preload="none" aria-label="Brand identity video, with sound"></video><button type="button" class="play" aria-label="Play the brand identity video with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button></figure>
+        <div class="cap"><span>8.<b>Brand Identity Video</b></span></div>
+      </div>
+      <p class="thanks">Thank You</p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ OTHER PROJECT PAGES (built from PAGES data) ============ -->
+<main id="view-proj" hidden></main>
+
+<div id="proj-tail" hidden>
+  <div class="wrap rule-wrap"><hr class="rule from-grey"></div>
+
+  <section class="more wrap">
+    <div class="more-head">
+      <h2><a href="#">Projects</a></h2>
+    </div>
+    <div class="row" id="more-row" tabindex="0" aria-label="All projects"></div>
+    <div class="arrows">
+        <button type="button" class="arrow-btn" id="car-prev" aria-label="Previous projects"><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M27 7H1M8 .8Q6.8 6.3 1 7M8 13.2Q6.8 7.7 1 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10"/></svg></button>
+        <button type="button" class="arrow-btn" id="car-next" aria-label="Next projects"><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7H27M20 .8Q21.2 6.3 27 7M20 13.2Q21.2 7.7 27 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10"/></svg></button>
+      </div>
+
+  </section>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <button type="button" class="me-small open-about" id="foot-me" aria-label="Open About Me"><figure class="ph"><img src="assets/portrait.webp" alt=""><span>Portrait</span></figure><figure class="ph face-hover"><img src="assets/portrait-hover.webp" alt=""><span>Portrait (hover)</span></figure></button>
+    <div class="foot-text">
+      <div class="foot-row" id="foot-row">
+        <a class="projects" href="#projects" id="foot-projects">PROJECTS</a>
+        <div class="foot-contacts">
+          <a class="c" href="https://www.instagram.com/_lukajs_/" target="_blank" rel="noopener">@_lukajs_</a>
+          <a class="c" href="mailto:lukasurbsys@gmail.com">lukasurbsys@gmail.com</a>
+          <a class="c" href="tel:+37060553823">+37060553823</a>
+        </div>
+      </div>
+      <p class="big">LUKAS URBSYS</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Picture viewer: a gallery picture opens larger, with its caption underneath -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Picture viewer">
+  <div class="lb-box" tabindex="-1">
+    <div class="lb-media" id="lb-media"></div>
+    <div class="lb-bar">
+      <p class="lb-cap" id="lb-cap"></p>
+      <div class="lb-nav">
+        <button type="button" class="arrow-btn" id="lb-prev" aria-label="Previous picture"><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M27 7H1M8 .8Q6.8 6.3 1 7M8 13.2Q6.8 7.7 1 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10"/></svg></button>
+        <button type="button" class="arrow-btn" id="lb-next" aria-label="Next picture"><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7H27M20 .8Q21.2 6.3 27 7M20 13.2Q21.2 7.7 27 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10"/></svg></button>
+        <button type="button" class="lb-x" id="lb-close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="scrim" id="about" hidden role="dialog" aria-modal="true" aria-labelledby="about-title">
+  <div class="win" tabindex="-1"><div class="win-in"><div class="win-paper">
+    <div class="win-head">
+      <h2 id="about-title">About Me</h2>
+      <button type="button" class="close" id="about-close">close</button>
+    </div>
+    <div class="win-body" id="ab-body">
+      <div class="ab-top" id="ab-top"><p class="ab-text" id="ab-text"></p>
+      <p class="ab-hint" id="ab-hint" aria-hidden="true"><span class="ab-how">hover over</span> the pictures to reveal<br>information</p></div>
+      <div class="ab-col">
+      <!-- Collage from Figma "Pop up me" (design px, inside the white panel). data-text is what the text above turns into while that picture is hovered.
+           Pictures are listed bottom to top; hover only counts on the visible pixels of each picture. -->
+      <img class="ab-pic" src="assets/about-video.webp" alt="" data-title="Video Direction" data-text="Always saw music videos as the Magnum Opus cool thing to do, until I did it, then it seemed even more interesting and found myself very naturally in the medium itself." style="--x:742;--y:413;--w:236;--h:314;--r:0deg;--mx:232.3;--my:258.3;--mw:95.14;--mh:126.81;--mr:9.97deg">
+      <img class="ab-pic" src="assets/about-design.webp" alt="" data-title="Graphic Design" data-text="Because I used to paint a lot and enjoyed maths, graphic design seemed like the logical option, creativity of still visuals with the approach of strong logics." style="--x:48.8;--y:368.1;--w:304.3;--h:217.1;--r:-5.51deg;--mx:11.3;--my:237.3;--mw:132.72;--mh:94.67;--mr:-10.16deg">
+      <img class="ab-pic" src="assets/about-curiosity.webp" alt="" data-title="Curiosity" data-text="Curiosity should be even touching a pan when it’s hot just to know how hot it is. At least that’s how I approach things :)" style="--x:104.4;--y:553.9;--w:299.5;--h:223.7;--r:13.03deg;--mx:113.8;--my:332.8;--mw:123.84;--mh:92.46;--mr:-4.79deg">
+      <img class="ab-pic" src="assets/about-duomo.webp" alt="" data-title="Exploration" data-text="During the first months in Milan, studying amongst many people from different backgrounds sparked an immense curiosity to explore different cultures and places." style="--x:309;--y:698;--w:273.2;--h:249.8;--r:0deg;--mx:208.8;--my:374.8;--mw:120.1;--mh:109.7;--mr:-4.14deg">
+      <img class="ab-pic" src="assets/portrait.webp" alt="" data-title="Me" data-text="Lithuania born, Milan schooled, Tokyo based. Fell so hard for fashion and music scenes that he co-organised art festivals mixing different mediums. Somewhere along the way he became a coffee and talking addict, a video director and a graphic designer." style="--x:399.6;--y:361.6;--w:261.9;--h:322.3;--r:31.2deg;--mx:139.1;--my:227.0;--mw:93.87;--mh:115.5;--mr:27.35deg">
+      <img class="ab-pic" src="assets/about-hobbies.webp" alt="" data-title="Random Hobbies" data-text="From a very young age I found myself obsessing over one new hobby after another; it always felt like a hill to be conquered and understood, and a way to connect with different people." style="--x:124.6;--y:686.9;--w:168.1;--h:274.2;--r:-16.35deg;--mx:26.8;--my:311.6;--mw:70.4;--mh:114.85;--mr:-10.36deg">
+      <img class="ab-pic" src="assets/about-wall.webp" alt="" data-title="Talkativity" data-text="Some say I could make a wall talk." style="--x:609.9;--y:678.6;--w:364.2;--h:204.9;--r:11.64deg;--mx:10.2;--my:415.3;--mw:147.57;--mh:92.24;--mr:13.72deg">
+      <img class="ab-pic" src="assets/about-energy.webp" alt="" data-title="Energetic" data-text="Give good energy, receive good energy. I am quite an energetic person per se." style="--x:546.6;--y:579.9;--w:91.2;--h:322;--r:-6.63deg;--mx:176.2;--my:392.4;--mw:37.95;--mh:133.94;--mr:-23.16deg">
+      </div>
+    </div>
+  </div></div></div>
+</div>
+
+<script>
+(function(){
+  // ---- Loading screen #4 (#1 + #3) ----
+  // The head bounces around like the DVD logo, also bouncing off the name, swapping faces at every hit, while the
+  // first view's pictures and fonts load. When loaded the name turns blue and is pressed to enter.
+  (function(){var ld=document.getElementById("loader");if(!ld)return;var btn=document.getElementById("ld-enter"),face=document.getElementById("ld-face"),root=document.documentElement;
+    root.style.overflow="hidden";
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var target=0,fontsOk=!document.fonts,t0=performance.now(),last=t0,done=false,gone=false;
+    function needed(){return [].slice.call(document.images).filter(function(im){if(im.loading==="lazy"||!im.getAttribute("src"))return false;var m=im.closest("main");return !(m&&m.hidden);});}
+    function measure(){var ims=needed(),ok=ims.filter(function(im){return im.complete;}).length;target=(ok+(fontsOk?1:0))/(ims.length+1);}
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fontsOk=true;});
+    window.addEventListener("load",function(){fontsOk=true;target=1;});
+    setTimeout(function(){target=1;},10000); // never wait more than 10s
+    var slow=false;
+    // no underline: the name turns blue and can be pressed once everything has loaded (and the head has bounced for at least ~2.8s)
+    var MIN=slow?8000:2800;
+    function ready(){done=true;ld.classList.add("ready");btn.disabled=false;btn.setAttribute("aria-label","Enter the site");}
+    // bouncing head
+    var W=innerWidth,H=innerHeight,fw=face.offsetWidth,fh=face.offsetHeight;
+    var x=Math.random()*(W-fw),y=Math.random()<.5?Math.random()*H*.2:H-fh-Math.random()*H*.2; // start above or below the name
+    var dx=Math.random()<.5?1:-1,dy=y<H/2?1:-1,a=Math.PI/4+(Math.random()-.5)*.3,vx=dx*Math.cos(a),vy=dy*Math.sin(a);
+    function speed(){return Math.max(140,Math.min(W,H)*.36);} // px per second, same as #3
+    window.addEventListener("resize",function(){W=innerWidth;H=innerHeight;fw=face.offsetWidth;fh=face.offsetHeight;});
+    function place(){face.style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px)";}
+    var faces=[].slice.call(face.querySelectorAll("img"));
+    function faceReady(){if(faces[0].complete&&faces[0].naturalWidth)face.classList.add("on");}
+    var fi=0;function nextFace(){for(var k=1;k<=faces.length;k++){var n=(fi+k)%faces.length;if(faces[n].complete&&faces[n].naturalWidth){faces[fi].classList.remove("cur");fi=n;faces[fi].classList.add("cur");return;}}}
+    faces.forEach(function(im){im.addEventListener("load",faceReady);});faceReady();
+    function bounce(dt){var v=speed(),hit=false;x+=vx*v*dt;y+=vy*v*dt;
+      if(x<=0){x=0;vx=Math.abs(vx);hit=true;}else if(x>=W-fw){x=W-fw;vx=-Math.abs(vx);hit=true;}
+      if(y<=0){y=0;vy=Math.abs(vy);hit=true;}else if(y>=H-fh){y=H-fh;vy=-Math.abs(vy);hit=true;}
+      // bounce off the name (its box, underline included)
+      var r=btn.getBoundingClientRect();
+      if(x<r.right&&x+fw>r.left&&y<r.bottom&&y+fh>r.top){
+        var pl=x+fw-r.left,pr=r.right-x,pt=y+fh-r.top,pb=r.bottom-y,m=Math.min(pl,pr,pt,pb);
+        if(m===pl){x=r.left-fw;vx=-Math.abs(vx);}else if(m===pr){x=r.right;vx=Math.abs(vx);}else if(m===pt){y=r.top-fh;vy=-Math.abs(vy);}else{y=r.bottom;vy=Math.abs(vy);}
+        hit=true;}
+      if(hit)nextFace();place();}
+    function tick(now){if(gone)return;var dt=Math.min(50,now-last)/1000;last=now;measure();
+      if(!reduce)bounce(dt);
+      if(!done&&target>=1&&(reduce||now-t0>=MIN))ready();
+      requestAnimationFrame(tick);}
+    if(reduce){x=W*.1;y=H*.1;}place();requestAnimationFrame(tick);
+    btn.addEventListener("click",function(){if(!done)return;ld.classList.add("out");root.style.overflow="";setTimeout(function(){gone=true;ld.remove();},reduce?0:520);});
+  })();
+
+  var P = {
+    nafh:{t:"“NAFH”",k:"Motion Video - 2025",r:"Graphic Designer",img:"drawing",ar:"288/239",cat:["graphic","video"],page:"nafh"},
+    puff:{t:"“Puff-puff Fritelle”",k:"Fashion Film - 2026",r:"Director & Editor",img:"puff-puff",ar:"288/239",cat:["video"]},
+    saknys:{t:"“Saknys”",k:"Fashion Film - 2025",r:"Director, Videographer, Editor",img:"grass",ar:"900/858",cat:["video"],page:"saknys"},
+    kinem:{t:"“KINEM”",k:"Magazine - 2025",r:"Graphic Designer",img:"stone",ar:"288/236",cat:["graphic"],page:"kinem"},
+    margins:{t:"“In The Margins”",k:"Fashion Film - 2025",r:"Co-Directed & Edited",img:"ballet-shoe",ar:"250/566",cat:["video"],w:"87%",page:"margins"},
+    aqua:{t:"“Acquazzone”",k:"Music Video - 2025",r:"Director & Editor",img:"lips",ar:"288/239",cat:["video"],page:"aqua"},
+    mudec:{t:"“MUDEC”",k:"Editorial Poster - 2025",r:"Graphic Designer",img:"cement-mixer",ar:"288/337",cat:["graphic"],page:"mudec"},
+    sissi:{t:"“Sissi”",k:"Magazine - 2025",r:"Graphic Designer",img:"croissant",ar:"288/180",cat:["graphic"],page:"sissi"}
+  };
+  // 4 columns on laptop and wider; 3 columns on smaller screens (the original Figma arrangement); phones show the 4-column groups two across
+  // Fixed columns per layout. Filtering only hides projects in place, so the rest slide straight up in their own column.
+  // Each column holds a set mix of graphic and video projects, so with either filter on, the columns stay filled
+  // from the left (leftover projects sit on the left), and with everything on, the two kinds are mixed in every row.
+  var LAYOUTS={
+    4:[["nafh","margins"],["aqua","sissi"],["saknys","kinem"],["mudec","puff"]], // Puff-puff (coming soon) sits last, lowest on the wall
+    3:[["nafh","mudec","puff"],["aqua","sissi","saknys"],["kinem","margins"]],
+    2:[["nafh","aqua","kinem","margins"],["mudec","saknys","sissi","puff"]]};
+  function split(k){var i=k.lastIndexOf(" - ");return i<0?[k,""]:[k.slice(0,i).trim(),k.slice(i+3).trim()];}
+  function label(s){return s.replace(/-/g," ").replace(/\b\w/g,function(c){return c.toUpperCase();});}
+  function card(id){
+    var p=P[id], el=document.createElement(p.page?"a":"div");
+    el.className="card"; el.dataset.id=id; el.dataset.cat=p.cat.join(" ");
+    if(p.page){el.href="#"+p.page;} else {el.tabIndex=0;el.classList.add("soon");}
+    el.innerHTML='<div class="frame"><figure class="ph" style="aspect-ratio:'+p.ar+(p.w?';width:'+p.w:'')+'"><img src="assets/'+p.img+'.webp" alt=""><span>'+label(p.img)+'</span></figure>'+(p.page?'':'<b class="soon-tag">Coming Soon</b>')+'</div>'+
+      '<div class="desc"><span class="t"></span><span class="k"></span><span class="r"></span><span class="y"></span></div>';
+    var ky=split(p.k); el.querySelector(".t").textContent=p.t; el.querySelector(".k").textContent=ky[0]; el.querySelector(".y").textContent=ky[1]; el.querySelector(".r").textContent=p.r;
+    return el;
+  }
+  var cols=document.getElementById("cols");
+  var cardEls={}; Object.keys(P).forEach(function(id){cardEls[id]=card(id);var t=cardEls[id].querySelector(".t");t.textContent=t.textContent.replace(/[\u201c\u201d]/g,"");}); // homepage titles without quote marks
+  var mqL=window.matchMedia("(min-width:1101px)"), mqM=window.matchMedia("(min-width:721px)");
+  function colCount(){return mqL.matches?4:mqM.matches?3:2;}
+  function distribute(){var n=+cols.dataset.cols;
+    while(cols.firstChild)cols.removeChild(cols.firstChild);
+    LAYOUTS[n].forEach(function(ids){var d=document.createElement("div");d.className="col";ids.forEach(function(id){d.appendChild(cardEls[id]);});cols.appendChild(d);});}
+  function buildCols(){var n=colCount(); if(cols.dataset.cols===String(n))return; cols.dataset.cols=n; distribute();}
+  buildCols();
+  [mqL,mqM].forEach(function(m){if(m.addEventListener)m.addEventListener("change",buildCols);else m.addListener(buildCols);});
+  var more=document.getElementById("more-row");
+  // Carousel cards: button (frame) max 300px tall -> picture fits in a 250px box
+  // "More projects" carousel: every other project, closest to the one being viewed first.
+  // Closeness: shared category (graphic/video), same role, a shared word in the project type (e.g. "Video"), same year.
+  function closeness(a,b){var A=P[a],B=P[b],ka=split(A.k),kb=split(B.k),s=0;
+    A.cat.forEach(function(x){if(B.cat.indexOf(x)>-1)s+=3;});
+    if(A.r.toLowerCase()===B.r.toLowerCase())s+=3;
+    var wa=ka[0].toLowerCase().split(/\s+/);if(kb[0].toLowerCase().split(/\s+/).some(function(w){return wa.indexOf(w)>-1;}))s+=2;
+    var ya=+ka[1],yb=+kb[1];if(ya&&yb)s+=(ya===yb?1:-0.5*Math.abs(ya-yb));
+    return s;}
+  var HOME_ORDER=["nafh","aqua","mudec","saknys","puff","kinem","margins","sissi"];
+  function buildCarousel(current){
+    while(more.firstChild)more.removeChild(more.firstChild);
+    HOME_ORDER.filter(function(id){return id!==current;})
+      .map(function(id,i){return {id:id,s:closeness(current,id),i:i};})
+      .sort(function(x,y){return y.s-x.s||x.i-y.i;})
+      .forEach(function(o){var id=o.id,c=card(id),f=c.querySelector(".ph");c.querySelector(".t").textContent=c.querySelector(".t").textContent.replace(/[\u201c\u201d]/g,"");f=f,r=P[id].ar.split("/"),ar=r[0]/r[1];
+        f.style.width="calc("+Math.round(Math.min(168,208*ar))+"px * var(--car-s, 1))"; /* button = picture + 32px (padding + border): grows until it hits 200px wide or 240px tall */
+        more.appendChild(c);});
+    more.scrollLeft=0;}
+  // Titles start with an opening quote mark; hang it to the left so the first letter lines up with the lines below
+  var qctx=document.createElement("canvas").getContext("2d");
+  function hangQuotes(){document.querySelectorAll(".desc .t").forEach(function(t){if(t.textContent.charAt(0)!=="\u201c")return;var cs=getComputedStyle(t);qctx.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;t.style.textIndent=(-qctx.measureText("\u201c").width)+"px";});}
+  hangQuotes(); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hangQuotes);
+  // Homepage intro: pull each line left by its first letter's built-in side space, so the letters of the name,
+  // the subheading and the contact lines all start on exactly the same vertical line
+  function alignHero(){var els=[document.querySelector(".hero .name"),document.querySelector(".hero .role")].concat([].slice.call(document.querySelectorAll(".hero .contacts > *")));
+    els.forEach(function(el){if(!el)return;el.style.marginLeft="";var ch=el.textContent.trim().charAt(0),cs=getComputedStyle(el);
+      qctx.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;var m=qctx.measureText(ch);el.style.marginLeft=m.actualBoundingBoxLeft+"px";});}
+  alignHero(); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(alignHero); window.addEventListener("resize",alignHero);
+  var prev=document.getElementById("car-prev"), next=document.getElementById("car-next");
+  function arrows(){var max=more.scrollWidth-more.clientWidth-2;prev.disabled=more.scrollLeft<=2;next.disabled=more.scrollLeft>=max;}
+  // smooth eased glide for the carousel (snapping paused while it moves, so it doesn't jump)
+  var glideRAF=0,glideTo=null;
+  function glide(to,dur){var moving=glideTo!==null;cancelAnimationFrame(glideRAF);dur=dur||650;
+    to=Math.max(0,Math.min(to,more.scrollWidth-more.clientWidth));var from=more.scrollLeft,t0=performance.now();
+    if(Math.abs(to-from)<1){glideTo=null;return;}
+    glideTo=to;
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){more.scrollLeft=to;return;}
+    more.classList.add("gliding");
+    (function tick(now){var k=Math.min(1,(now-t0)/dur),e=moving?1-Math.pow(1-k,3):(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2); // ease in-out; if already moving, keep the speed and ease out
+      more.scrollLeft=from+(to-from)*e;
+      if(k<1)glideRAF=requestAnimationFrame(tick);else{glideTo=null;more.classList.remove("gliding");more.scrollLeft=to;arrows();}})(t0);}
+  function padL(){return parseFloat(getComputedStyle(more).paddingLeft)||0;}
+  function pos(c){return c.offsetLeft-padL();} // card position measured from the margin
+  // each press moves one more project: presses made while it's still moving add up
+  function step(dir){var cards=[].slice.call(more.children),x=glideTo!==null?glideTo:more.scrollLeft,t;
+    if(dir>0){t=cards.filter(function(c){return pos(c)>x+4;})[0];}
+    else{t=cards.filter(function(c){return pos(c)<x-4;}).pop();}
+    if(t)glide(pos(t));}
+  // drag the carousel with the mouse (touch screens already swipe natively)
+  (function(){var down=null,moved=false;
+    more.addEventListener("dragstart",function(e){e.preventDefault();});
+    more.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"||e.button!==0)return;down={x:e.clientX,l:more.scrollLeft};moved=false;});
+    window.addEventListener("pointermove",function(e){if(!down)return;var dx=e.clientX-down.x;
+      if(!moved&&Math.abs(dx)>5){moved=true;more.classList.add("dragging");}
+      if(moved)more.scrollLeft=down.l-dx;});
+    window.addEventListener("pointerup",function(){if(!down)return;down=null;
+      if(moved){var x=more.scrollLeft;more.classList.remove("dragging");more.scrollLeft=x;
+        // settle on the nearest card, like the arrows do
+        var cards=[].slice.call(more.children),best=cards[0];cards.forEach(function(c){if(Math.abs(pos(c)-x)<Math.abs(pos(best)-x))best=c;});
+        if(best)glide(pos(best),420);}});
+    // a drag shouldn't count as a click on the project it ended over
+    more.addEventListener("click",function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);})();
+  prev.addEventListener("click",function(){step(-1);});
+  next.addEventListener("click",function(){step(1);});
+  more.addEventListener("scroll",arrows,{passive:true}); window.addEventListener("resize",arrows); window.addEventListener("hashchange",function(){setTimeout(arrows,0);}); setTimeout(arrows,0);
+
+  // Missing image files fall back to the labelled placeholder
+  // Footer: if the contacts don't fit beside PROJECTS, stack them in a right-aligned column
+  var frow=document.getElementById("foot-row");
+  var fbig=document.querySelector(".foot .big"), fctx=document.createElement("canvas").getContext("2d");
+  function ink(el,ch){var cs=getComputedStyle(el);fctx.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;return fctx.measureText(ch);}
+  function fitFoot(){var c=frow.querySelector(".foot-contacts"),pj=frow.querySelector(".projects");
+    // line up the actual letter shapes (not their side spacing) with the margin and with each other, in whatever font is showing
+    try{var S=ink(fbig,"S"),L=ink(fbig,"L"),P=ink(pj,"P");
+      fbig.style.marginRight=(-(S.width-S.actualBoundingBoxRight))+"px";
+      pj.style.paddingLeft=Math.max(0,(-L.actualBoundingBoxLeft)-(-P.actualBoundingBoxLeft))+"px";
+      // chin lines up with the bottom of the letters: distance from the name's box bottom up to the letters' bottom edge
+      var fs=parseFloat(getComputedStyle(fbig).fontSize),lh=parseFloat(getComputedStyle(fbig).lineHeight)||fs*.9;
+      if(L.fontBoundingBoxAscent!=null){var base=L.fontBoundingBoxDescent+(lh-(L.fontBoundingBoxAscent+L.fontBoundingBoxDescent))/2-L.actualBoundingBoxDescent;
+        var ft=fbig.closest(".foot");ft.style.setProperty("--name-base",base+"px");ft.style.setProperty("--l-lsb",(-L.actualBoundingBoxLeft)+"px");}}catch(e){}
+    frow.classList.remove("stack");
+    if(pj.offsetWidth+32+c.scrollWidth>frow.clientWidth)frow.classList.add("stack");}
+  if(window.ResizeObserver)new ResizeObserver(fitFoot).observe(frow.parentElement); else window.addEventListener("resize",fitFoot);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitFoot); fitFoot();
+  function fix(img){img.addEventListener("error",function(){img.remove();});if(img.complete&&img.naturalWidth===0&&img.getAttribute("src"))img.remove();}
+  document.querySelectorAll(".ph img").forEach(fix);
+
+  // Hover overview panel
+  var ov=document.getElementById("overview");
+  function show(id){var p=P[id];if(!p.page){hide();return;} /* no overview box for projects coming soon */ov.innerHTML="";var h=document.createElement("h2");h.textContent=p.t.replace(/[“”]/g,"");var ky=split(p.k);var m=document.createElement("p");m.className="meta";m.textContent=ky[0];var yr=document.createElement("p");yr.className="role";yr.textContent=ky[1];var r=document.createElement("p");r.className="role";r.textContent=p.r;var n=document.createElement("p");n.className="hint";n.textContent=p.page?"Click to open the project page.":"Project page coming soon.";var v=pvOf(id);ov.classList.toggle("vid",!!v);if(v){ov.appendChild(v);v.currentTime=0;var q=v.play();if(q&&q.catch)q.catch(function(){});}else{[h,m,r,yr,n].forEach(function(x){ov.appendChild(x);});}ov.classList.add("show");}
+  function hide(){ov.classList.remove("show");Object.keys(pvEls).forEach(function(k){pvEls[k].pause();});}
+  // Preview videos (from the Previews folder) play at the top of the overview while a project is hovered; one video per project, kept so it stays loaded
+  var PV={nafh:1,kinem:1,aqua:1,mudec:1,margins:1,saknys:1,sissi:1},pvEls={};
+  function pvOf(id){if(!PV[id])return null;var v=pvEls[id];if(!v){v=document.createElement("video");v.className="pv";v.muted=true;v.setAttribute("muted","");v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="metadata";v.poster="assets/prev-"+id+".webp";v.src="assets/prev-"+id+".mp4";v.setAttribute("aria-hidden","true");pvEls[id]=v;}return v;}
+  // warm them up once the page has settled, on screens wide enough to show the overview
+  window.addEventListener("load",function(){if(!window.matchMedia("(min-width:721px) and (hover:hover)").matches)return;setTimeout(function(){Object.keys(PV).forEach(pvOf);},1500);});
+  cols.addEventListener("mouseover",function(e){var c=e.target.closest(".card");if(c)show(c.dataset.id);});
+  cols.addEventListener("focusin",function(e){var c=e.target.closest(".card");if(c)show(c.dataset.id);});
+  cols.addEventListener("mouseout",function(e){var c=e.target.closest(".card");if(c&&!(e.relatedTarget&&c.contains(e.relatedTarget)))hide();});
+  cols.addEventListener("focusout",function(e){if(!(e.relatedTarget&&cols.contains(e.relatedTarget)))hide();});
+
+  // Filters
+  var fs=[document.getElementById("f-graphic"),document.getElementById("f-video")];
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function applyFilters(){
+    var on=fs.filter(function(b){return b.getAttribute("aria-pressed")==="true";}).map(function(b){return b.dataset.cat;});
+    var cards=[].slice.call(cols.querySelectorAll(".card"));
+    function want(c){return c.dataset.cat.split(" ").some(function(x){return on.indexOf(x)>-1;});}
+    if(reduce||!Element.prototype.animate){cards.forEach(function(c){c.hidden=!want(c);});distribute();return;}
+    var leaving=cards.filter(function(c){return !c.hidden&&!want(c);});
+    Promise.all(leaving.map(function(c){return c.animate([{opacity:1,transform:"none"},{opacity:0,transform:"scale(.9)"}],{duration:200,easing:"ease-in",fill:"forwards"}).finished;})).then(function(){
+      var wall=document.getElementById("projects"), h0=wall.getBoundingClientRect().height;
+      var first=new Map();
+      cards.forEach(function(c){if(!c.hidden&&want(c))first.set(c,c.getBoundingClientRect());});
+      cards.forEach(function(c){c.getAnimations().forEach(function(a){a.cancel();});c.hidden=!want(c);});
+      distribute();
+      // let the page below (the footer) slide to its new place instead of jumping
+      var h1=wall.getBoundingClientRect().height;
+      if(Math.abs(h1-h0)>1)wall.animate([{height:h0+"px",clipPath:"inset(-100vh -100vw 0 -100vw)"},{height:h1+"px",clipPath:"inset(-100vh -100vw 0 -100vw)"}],/* clip only the bottom edge, so bounces above the top line stay visible */{duration:440,easing:"cubic-bezier(.25,.8,.3,1)"});
+      cards.forEach(function(c,i){
+        if(c.hidden)return;
+        var f=first.get(c),l=c.getBoundingClientRect();
+        if(f){var dx=f.left-l.left,dy=f.top-l.top;
+          if(Math.abs(dx)+Math.abs(dy)>1)c.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration:440,easing:"cubic-bezier(.2,1.12,.4,1)"} /* stiffer bounce: quicker, smaller overshoot */);}
+        else c.animate([{opacity:0,transform:"translateY(-40px)"},{opacity:1,transform:"none"}],{duration:440,delay:50+i*28,easing:"cubic-bezier(.2,1.12,.4,1)",fill:"backwards"});
+      });
+    });
+  }
+  fs.forEach(function(b){b.addEventListener("click",function(){var on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on?"true":"false");b.querySelector(".yn").textContent=on?"Yes":"No";applyFilters();});});
+
+  // Picture viewer: press a gallery picture to see it larger, with its caption underneath
+  var lb=document.getElementById("lb"),lbMedia=document.getElementById("lb-media"),lbCap=document.getElementById("lb-cap"),lbItems=[],lbI=0,lbLast=null;
+  // a picture that's within a few px of the strip's width is stretched to match it exactly, so the frame and the strip line up with no 1px step
+  function arOf(f){var m=/aspect-ratio:\s*([\d.]+)\s*\/\s*([\d.]+)/.exec(f.getAttribute("style")||"");if(m)return m[1]/m[2];var x=f.querySelector("img,video");return x&&(x.naturalWidth||x.videoWidth)?(x.naturalWidth||x.videoWidth)/(x.naturalHeight||x.videoHeight):16/9;}
+  // size of a picture's grey frame in the viewer, for the current screen size
+  function lbFit(ar,W,H){
+    if(window.matchMedia("(min-width:721px)").matches){
+      // tablet, laptop, desktop: every picture of the project at the same height (set so the widest one still fits, 30px in from each end of the strip); widths vary
+      var maxAR=Math.max.apply(0,lbItems.map(arOf)),ih=Math.min(H-10,(W-60-20)/maxAR);return {w:ar*ih+20,h:ih+10,full:false};}
+    if(window.matchMedia("(min-width:481px)").matches){
+      // small tablet: full width of the strip, heights vary (very tall ones limited by the screen)
+      var th=Math.min((W-20)/ar,H-10),full=th>=(W-20)/ar-.5;return {w:full?W:ar*th+20,h:th+10,full:full};}
+    // phone: as big as fits; near-full-width pictures fill the strip exactly
+    var k=Math.min((W-20)/ar,H-10),fw=ar*k+20,fill=W-fw<W*.09;return {w:fill?W:fw,h:k+10,full:fill};}
+  function lbSnap(){var el=lbMedia.firstChild;if(!el)return;el.style.maxWidth="none";el.style.maxHeight="none";
+    var W=lbMedia.clientWidth,H=Math.max(160,window.innerHeight-170);
+    // the stage is as tall as the tallest picture of this project, so the viewer can sit near the middle of the screen while the buttons stay put
+    var stage=Math.max.apply(0,lbItems.map(function(f){return lbFit(arOf(f),W,H).h;}));lbMedia.style.height=stage+"px";
+    // place it a touch above the middle of the screen (counting a one-line caption strip), the same for every picture, so a longer caption grows downwards and the buttons don't move
+    lb.querySelector(".lb-box").style.marginTop=Math.max(16,(window.innerHeight-stage-46)/2-window.innerHeight*.02)+"px";
+    var fit=lbFit(arOf(lbItems[lbI]),W,H);el.style.objectFit="cover";el.style.width=fit.full?"100%":fit.w+"px";el.style.height=fit.h+"px";}
+  window.addEventListener("resize",function(){if(!lb.hidden)lbSnap();});
+  function lbShow(i){lbI=(i+lbItems.length)%lbItems.length;var f=lbItems[lbI],v=f.querySelector("video"),im=f.querySelector("img"),el;
+    lbMedia.innerHTML="";
+    if(v){el=document.createElement("video");el.src=v.getAttribute("src");el.muted=true;el.loop=true;el.autoplay=true;el.playsInline=true;el.setAttribute("playsinline","");}
+    else{el=document.createElement("img");el.src=im?im.getAttribute("src"):"";el.alt=im?im.alt:"";}
+    lbMedia.appendChild(el);if(v){var pr=el.play();if(pr&&pr.catch)pr.catch(function(){});}
+    el.addEventListener(v?"loadedmetadata":"load",lbSnap);if(v?el.readyState>=1:el.complete)lbSnap();requestAnimationFrame(lbSnap);
+    var c=f.parentNode.querySelector(".cap-i");lbCap.innerHTML=c?c.innerHTML:"";
+    var multi=lbItems.length>1;document.getElementById("lb-prev").hidden=!multi;document.getElementById("lb-next").hidden=!multi;}
+  function lbOpen(f){var view=f.closest("main");lbItems=[].slice.call(view.querySelectorAll(".gallery-band figure.ph:not(.sound)"));lbLast=document.activeElement;
+    lbShow(lbItems.indexOf(f));lb.hidden=false;document.documentElement.style.overflow="hidden";requestAnimationFrame(function(){lb.classList.add("show");});lb.querySelector(".lb-box").focus({preventScroll:true});}
+  function lbClose(){lb.classList.remove("show");document.documentElement.style.overflow="";setTimeout(function(){lb.hidden=true;lbMedia.innerHTML="";},200);if(lbLast&&lbLast.focus)lbLast.focus({preventScroll:true});}
+  document.addEventListener("click",function(e){if(window.matchMedia("(max-width:480px)").matches)return; // phones: pictures can't be opened
+    var f=e.target.closest&&e.target.closest(".gallery-band figure.ph:not(.sound)");if(f&&!lb.contains(f)){e.preventDefault();lbOpen(f);}});
+  // the video with sound: starts only when pressed, then shows its own controls; it pauses when scrolled away
+  document.querySelectorAll(".ph.sound").forEach(function(f){var v=f.querySelector("video");
+    f.addEventListener("click",function(e){if(f.classList.contains("on"))return;e.preventDefault();f.classList.add("on");v.controls=true;v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){});});
+    if(window.IntersectionObserver)new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting&&!v.paused)v.pause();});}).observe(v);});
+  lb.addEventListener("click",function(e){if(e.target===lb)lbClose();});
+  lbMedia.addEventListener("click",lbClose); // pressing the enlarged picture again closes it
+  document.getElementById("lb-close").addEventListener("click",lbClose);
+  document.getElementById("lb-prev").addEventListener("click",function(){lbShow(lbI-1);});
+  document.getElementById("lb-next").addEventListener("click",function(){lbShow(lbI+1);});
+  document.addEventListener("keydown",function(e){if(lb.hidden)return;if(e.key==="Escape")lbClose();else if(e.key==="ArrowRight")lbShow(lbI+1);else if(e.key==="ArrowLeft")lbShow(lbI-1);});
+  (function(){var x0=null;lb.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;},{passive:true});
+    lb.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50&&lbItems.length>1)lbShow(lbI+(dx<0?1:-1));},{passive:true});})();
+  window.addEventListener("hashchange",function(){if(!lb.hidden){lb.classList.remove("show");lb.hidden=true;lbMedia.innerHTML="";document.documentElement.style.overflow="";}});
+
+  // Pressing the big name on the homepage reloads the site, so the loading screen plays again
+  (function(){var hn=document.getElementById("hero-name");if(!hn)return;
+    function replay(){window.scrollTo(0,0);location.reload();}
+    hn.addEventListener("click",replay);hn.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();replay();}});})();
+
+  // About window
+  var about=document.getElementById("about"), last=null;
+  var heads=document.querySelectorAll(".me,.me-small");
+  function openAbout(){heads.forEach(function(h){h.classList.add("pressed");});last=document.activeElement;about.hidden=false;about.querySelector(".win").focus({preventScroll:true});}
+  function closeAbout(){heads.forEach(function(h){h.classList.remove("pressed");});about.hidden=true;abShow(null);abPics.forEach(function(i){i.style.zIndex="";});abZ=0;if(last)last.focus();}
+  document.querySelectorAll(".open-about").forEach(function(b){b.addEventListener("click",openAbout);});
+  document.getElementById("about-close").addEventListener("click",closeAbout);
+  about.addEventListener("click",function(e){if(e.target===about)closeAbout();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!about.hidden)closeAbout();});
+
+  // Hovering a picture swaps the text for that picture's text (same size); only its visible pixels count, not the transparent corners.
+  var abBody=document.getElementById("ab-body"), abText=document.getElementById("ab-text"), abHint=document.getElementById("ab-hint"), abCur=null;
+  if(window.matchMedia&&matchMedia("(hover:none)").matches)abBody.querySelector(".ab-how").textContent="click";
+  var abPics=[].slice.call(abBody.querySelectorAll(".ab-pic")).reverse(); // topmost first
+  abPics.forEach(function(im){function grab(){try{var k=Math.min(1,160/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));var x=c.getContext("2d");x.drawImage(im,0,0,c.width,c.height);im._a={w:c.width,h:c.height,d:x.getImageData(0,0,c.width,c.height).data};}catch(e){im._a=null;}}
+    if(im.complete&&im.naturalWidth)grab();else im.addEventListener("load",grab);});
+  function abOn(im,cx,cy){var r=im.getBoundingClientRect(),pd=parseFloat(getComputedStyle(im).paddingLeft)||0,w=im.offsetWidth-2*pd,h=im.offsetHeight-2*pd;if(w<=0)return false;
+      var a=-parseFloat(abPhone.matches&&im.style.getPropertyValue("--mr")||im.style.getPropertyValue("--r"))*Math.PI/180,dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height/2);
+      var u=(dx*Math.cos(a)-dy*Math.sin(a))/w+.5,v=(dx*Math.sin(a)+dy*Math.cos(a))/h+.5;if(u<0||u>=1||v<0||v>=1)return false;
+      var A=im._a;return !A||A.d[(Math.floor(v*A.h)*A.w+Math.floor(u*A.w))*4+3]>40;}
+  // a hovered picture comes to the front and stays there until another one is hovered; hits are checked in the current stacking, topmost first
+  var abZ=0;function abZi(im){return +im.style.zIndex||0;}
+  function abHit(cx,cy){var o=abPics.slice().sort(function(a,b){return abZi(b)-abZi(a);});for(var i=0;i<o.length;i++)if(abOn(o[i],cx,cy))return o[i];return null;}
+  // the text swaps straight away (no fade)
+  function abShow(im){if(im===abCur)return;abCur=im;if(im&&!(abZ&&abZi(im)===abZ))im.style.zIndex=++abZ;abPics.forEach(function(i){i.classList.toggle("hov",i===im);});abText.textContent="";abHint.hidden=!!im;if(im){var h=document.createElement("strong");h.className="ab-t";h.textContent=im.getAttribute("data-title");abText.append(h,im.getAttribute("data-text"));abNoWidow();}}
+  var abPhone=window.matchMedia("(max-width:480px)");
+  // no widows: if the last word (or symbol) ends up alone on its line, first tighten the word spacing a little,
+  // then widen the text box to the right a little (never past the white sheet), until it joins the line above
+  function abAlone(){var t=abText.lastChild;if(!t||t.nodeType!==3)return false;var s=t.textContent.replace(/\s+$/,""),i=s.lastIndexOf(" ");if(i<1)return false;
+    var j=s.lastIndexOf(" ",i-1),r=document.createRange();r.setStart(t,i+1);r.setEnd(t,s.length);var a=r.getClientRects();r.setStart(t,j+1);r.setEnd(t,i);var b=r.getClientRects();
+    return a.length&&b.length&&a[0].top-b[b.length-1].top>2;}
+  function abNoWidow(){abText.style.wordSpacing="";abText.style.width="";if(!abText.textContent||!abAlone())return;
+    var k;for(k=1;k<=3;k++){abText.style.wordSpacing=(-.025*k)+"em";if(!abAlone())return;}abText.style.wordSpacing="";
+    var pr=abText.closest(".win-paper").getBoundingClientRect(),tr=abText.getBoundingClientRect(),room=pr.right-8-tr.right,w=tr.width;
+    var wide=w;for(k=1;k<=6;k++){var add=w*.025*k;if(add>room)break;wide=w+add;abText.style.width=wide+"px";if(!abAlone())return;}
+    for(k=1;k<=3;k++){abText.style.wordSpacing=(-.025*k)+"em";if(!abAlone())return;} // both together
+    // last resort: make the box a touch narrower instead, so a second word drops down to keep the last one company
+    abText.style.wordSpacing="";for(k=1;k<=8;k++){abText.style.width=(w*(1-.02*k))+"px";if(!abAlone())return;}
+    abText.style.width="";}
+  window.addEventListener("resize",function(){if(!about.hidden&&abCur)abNoWidow();});
+ // phones use the phone layout's angles
+  abBody.addEventListener("pointermove",function(e){if(e.pointerType==="mouse")abShow(abHit(e.clientX,e.clientY));});
+  abBody.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")abShow(null);});
+  abBody.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"){var h=abHit(e.clientX,e.clientY);abShow(h===abCur?null:h);}});
+
+  // ---- Project pages (all but NAFH) are built from this data, using the NAFH page's layout ----
+  // media: [file, width, height, isVideo] at Figma size; collage positions are % of the collage box
+  var PAGES={"kinem":{"title":"KINEM","role":"Graphic design","about":"A quarterly magazine that explores a different cinema movement in each issue. It delves meticulously into different aspects of the movement, such as historical context, cinematography, themes, sound design and acting. It serves as an encyclopedia to different cinema movements.","concept":"The whole identity is built around the idea of the “auteur.” Strict rules keep it consistent, while other elements are there to express the movements emotions. If the films are hard to watch, the pages get harder to read too. Every decision, starting with the covers, carries the emotional intensity of the movement.","team":["Just me"],"rows":[{"m":[["kinem-1",962,593,0]],"c":["Cover"]},{"m":[["kinem-2",962,541,0]],"c":["Cover editions for further issues"]},{"m":[["kinem-3",475,317,0],["kinem-4",475,317,0]],"c":["Index","Tittle spread, cutout detail to indicate a new chapter"]},{"m":[["kinem-5",962,574,0]],"c":["Sound design chapter spread"]},{"m":[["kinem-6",476,318,0],["kinem-7",476,317,0]],"c":["Narrative chapter spread","Summary spread"]},{"m":[["kinem-8",962,882,0]],"c":["Multiple spreads"]}],"collage":{"ar":"584/643","items":[{"k":"i","src":"kinem-c1","l":0.0,"t":0.0,"w":67.63,"h":38.34,"r":0},{"k":"i","src":"kinem-c2","l":48.82,"t":11.04,"w":51.18,"h":59.06,"r":0},{"k":"i","src":"kinem-c3","l":39.91,"t":43.84,"w":52.76,"h":47.89,"r":0},{"k":"a","l":18.65,"t":79.82,"w":26.24,"h":8.18,"vw":153.2,"vh":52.6,"d":"M 0 34.22541046142578 C 55.97563552856445 87.71342468261719 42.53700637817383 8.337295293807983 82.11946868896484 1.2324550151824951 C 124.33717346191406 -6.345397710800171 136.00361251831055 22.691268920898438 153.2109375 42.720069885253906 M 3.3 46.8 L 0.0 34.2 L 12.7 37.0"},{"k":"t","l":34.76,"t":92.83,"r":-10.6}]}},"sissi":{"title":"Sissi","role":"Graphic design","about":"Pasticceria Sissi is a well-known café in Milan that blends Italian, Austrian and Senegalese cultures. Its regulars come mostly from the city's creative circles, across all ages. We were asked to create a publication from “Pasticceria Sissi” to its visitors","concept":"We wanted to give people something else to pick up instead of their phones, something that still felt like Sissi. So we made a bimonthly magazine, each issue spotlighting rising artists from a different country. For the design aesthetic, we dove into Biedermeier style and old Viennese stamps with a more playful approach.","team":["Me","Michelle Brigoli","Sim Simranpreet"],"rows":[{"m":[["sissi-1",961,675,0]],"c":["Book cover"]},{"m":[["sissi-2",476,317,0],["sissi-3",476,317,0]],"c":["Still - Printed and handrawn","Still - handrawn and scanned"]},{"m":[["sissi-4",476,317,0],["sissi-5",476,317,0]],"c":["Still - digital drawing","Still - Vector graphics"]},{"m":[["sissi-6",962,593,0]],"c":["Still - Physical visual"]},{"m":[["sissi-7",476,318,0],["sissi-8",476,318,0]],"c":["Still - Object composition","Brand Identity Video"]},{"m":[["sissi-9",961,541,1]],"c":["Spread overview"]}],"collage":{"ar":"566/593","items":[{"k":"i","src":"sissi-c1","l":51.24,"t":4.47,"w":42.58,"h":50.29,"r":15.3},{"k":"i","src":"sissi-c2","l":19.51,"t":14.52,"w":37.84,"h":48.41,"r":-11.9},{"k":"i","src":"sissi-c3","l":40.64,"t":38.31,"w":36.22,"h":49.11,"r":-8.1},{"k":"a","l":14.08,"t":63.15,"w":27.07,"h":15.01,"vw":153.2,"vh":89.0,"d":"M 0 50.265655517578125 C 176.29527282714844 157.79368591308594 -21.181934356689453 7.94792377948761 18.400527954101562 0.8430715799331665 C 60.61823272705078 -6.734794020652771 136.00361251831055 38.73149871826172 153.2109375 58.76033401489258 M 5.9 61.8 L 0.0 50.3 L 13.0 50.2"},{"k":"t","l":23.76,"t":88.05,"r":21.9}]}},"margins":{"title":"In the Margins","role":"Video direction","about":"It is a fashion film that as a base had a few requirements such as the theme —rituals, and it had to be placed in multiple locations.","concept":"Simply put, “In the Margins” is about getting ready, and the rituals that come with it. That could be exercise, a superstition, a religious practice or mentally preparing yourself for what comes next. To show this, the film moves through settings that are increasingly sensitive to ritual: Hair Salon → Dressing Room → Ballet Studio → Boxing Gym → Wedding Prep → Funeral, each one revealing its own rituals. And, of course, it shows off the fashion that accompanies them.","team":["Not a Frat House","Co-Director - Leja Grabauskaite","Full list link"],"rows":[{"m":[["margins-1",962,577,1]],"c":["Part of Hair Salon sequence"]},{"m":[["margins-2",474,284,0],["margins-3",475,284,0]],"c":["First half of the transition between “Hair Salon” and Dressing room","Second half of the transition between “Hair Salon” and Dressing room"]},{"m":[["margins-4",962,576,1]],"c":["Part of “Dressing room” sequence"]},{"m":[["margins-5",474,289,0],["margins-6",475,289,0]],"c":["Still of “Ballet studio” sequence","Still of “Boxing gym” sequence"]},{"m":[["margins-7",963,578,1]],"c":["Part of “Boxing gym” sequence"]},{"m":[["margins-8",474,284,0],["margins-9",474,285,1]],"c":["Still of “Wedding room” sequence","Part of “Wedding room” sequence"]},{"m":[["margins-10",475,283,1],["margins-11",474,284,0]],"c":["Part of “Funeral” sequence","Still of “Funeral” sequence"]},{"m":[["margins-12",961,577,0]],"c":["Still of “Funeral” sequence"]}],"collage":{"ar":"593/637","items":[{"k":"i","src":"margins-c1","l":42.63,"t":38.05,"w":41.59,"h":48.29,"r":-5.4},{"k":"i","src":"margins-c2","l":48.14,"t":3.05,"w":47.24,"h":59.06,"r":-8.9},{"k":"i","src":"margins-c3","l":14.46,"t":19.66,"w":49.13,"h":37.12,"r":-16.7},{"k":"a","l":10.97,"t":66.43,"w":23.2,"h":14.01,"vw":137.5,"vh":89.2,"d":"M 0 0 C 208.0076904296875 18.80965232849121 57.44258689880371 116.76786041259766 32.806861877441406 81.65604400634766 C 8.171136856079102 46.544227600097656 104.38484573364258 15.717884063720703 137.51527404785156 65.99089050292969 M 10.4 7.8 L 0.0 0.0 L 11.6 -5.8"},{"k":"t","l":22.69,"t":88.88,"r":21.9}]}},"saknys":{"title":"Saknys","role":"Video Direction","about":"Leja Grabauskaitė's collection mixes Lithuanian folk wear with streetwear. She wants old traditions to become something you'd actually wear day to day, and she asked us for a fashion video to bring it to public more clearly.","concept":"It all started with one line: “Nostalgia for last summer.” We wanted that carefree, childhood in the countryside feeling, but not as some faded memory from years ago. It should feel like it happened just last summer, close enough that you could still go back.","team":["Me","Leja Grabauskaite","Not a Frat House"],"rows":[{"m":[["saknys-1",962,542,1]],"c":["Sequence - “Picnic”"]},{"m":[["saknys-2",475,267,0],["saknys-3",474,267,0]],"c":["Still “House play”","Still “House play”"]},{"m":[["saknys-4",475,268,0],["saknys-5",474,268,1]],"c":["Still - “Grandmas perspective”","Sequence - “Suk Suk Maluneli”"]},{"m":[["saknys-6",962,540,0]],"c":["Still - “Cloud seeing”"]},{"m":[["saknys-7",962,538,1]],"c":["Shot - “Field Run”"]},{"m":[["saknys-8",475,266,0],["saknys-9",474,266,0]],"c":["Still - “Is it love or not?”","Still - “Group and the Mill”"]}],"collage":{"ar":"639/672","items":[{"k":"i","src":"saknys-c1","l":2.59,"t":8.2,"w":51.41,"h":36.65,"r":-8.6},{"k":"i","src":"saknys-c2","l":45.52,"t":3.24,"w":49.69,"h":63.26,"r":8.8},{"k":"i","src":"saknys-c3","l":29.86,"t":40.59,"w":57.71,"h":40.97,"r":-4.4},{"k":"a","l":16.27,"t":77.92,"w":26.84,"h":11.4,"vw":171.6,"vh":76.6,"d":"M 0 15.895421028137207 C 24.233367919921875 15.857860084623098 138.45217323303223 -11.172337532043457 159.0323944091797 5.346177101135254 C 179.61261558532715 21.864691734313965 181.75342559814453 48.48573303222656 111.69625091552734 76.63253021240234 M 11.1 22.7 L 0.0 15.9 L 11.1 9.1"},{"k":"t","l":39.37,"t":90.29,"r":-19.3}]}},"mudec":{"title":"MUDEC","role":"Editorial Poster","about":"MUDEC is Milan's Museum of Cultures. Together with several other designers, I was asked to create posters for a wall in the Porta Genova neighbourhood to promote an exhibition. The theme for it was “Travelling.”","concept":"“Traveling” is a broad word, especially in English, where you can travel through almost anything. My posters explore a few kinds of travel: physical travel through space, the associations a city leaves you with and what gives it its own identity, virtual travel, and traveling through life itself.","team":["Just me"],"rows":[{"h":"“Pioneering”"},{"m":[["mudec-1",961,536,0]],"c":["“Pioneering” is the most direct take on physical travel. A single place is crossed by countless people, and each of them builds their own history in it. That happens on the new paths someone discovers just as much as on the routes everyone walks every day."]},{"m":[["mudec-2",633,443,0],["mudec-3",316,443,0]],"c":["Closeup detail","Poster itself"]},{"h":"“City Texture”"},{"m":[["mudec-4",961,536,0]],"c":["“Mental Pictures” is about a city's texture: the details nobody photographs but everyone unconsciously remembers, like the trash bins, random stuff lying around, plain apartment blocks or the way people give directions. They never make it into photos or stories, yet they shape how a city feels."]},{"m":[["mudec-5",314,436,0],["mudec-6",635,436,0]],"c":["Full poster","Closeup of poster"]},{"h":"“Travelled Around the Whole World in 24 hours”"},{"m":[["mudec-7",962,634,0]],"c":["“Travelled Around the Whole World in 24 Hours” is a trio of posters about traveling through a screen. Each one puts a gorgeous landscape next to a tired face lit by a laptop. Online, you can see, hear and learn how any place and culture lives without ever leaving your desk. These posters both celebrate online traveling and leave the question open: is that traveling?"]},{"m":[["mudec-8",475,326,0],["mudec-9",474,326,0]],"c":["Close up of poster","Close up of poster"]},{"m":[["mudec-10",963,537,0]],"c":["All three posters in full"]},{"h":"“LifeTravel”"},{"m":[["mudec-11",962,537,0]],"c":["“LifeTravel” is a trip through life, told in symbols. Read it from the bottom up: being a kid, a teenager, a student, landing a job, maybe getting your first pet, starting a family, and finally growing old and watching it all start again with the next generation."]},{"m":[["mudec-12",635,438,0],["mudec-13",317,438,0]],"c":["Close up of poster","Poster in full size"]}],"collage":{"ar":"536/718","items":[{"k":"i","src":"mudec-c1","l":40.4,"t":1.6,"w":56.86,"h":53.03,"r":4.6},{"k":"i","src":"mudec-c2","l":23.13,"t":46.47,"w":48.45,"h":27.53,"r":-8.4},{"k":"i","src":"mudec-c3","l":58.91,"t":58.73,"w":39.52,"h":30.62,"r":0},{"k":"i","src":"mudec-c4","l":0.0,"t":18.51,"w":53.77,"h":28.95,"r":0},{"k":"i","src":"mudec-c5","l":37.7,"t":48.77,"w":59.66,"h":8.91,"r":11.2},{"k":"a","l":19.26,"t":77.2,"w":33.55,"h":18.0,"vw":180.0,"vh":129.3,"d":"M 46.69230651855469 33.64524841308594 C 338.63990783691406 -65.8685073852539 -2.9401255026459694 84.23550987243652 0.01914115995168686 113.28631591796875 C 2.978407822549343 142.33712196350098 83.08535766601562 128.47349548339844 179.97218322753906 98.70756530761719 M 59.4 36.5 L 46.7 33.6 L 55.0 23.6"},{"k":"t","l":26.79,"t":90.91,"r":-19.3}]}},"aqua":{"title":"ACQUAZZONE","role":"Video Direction","about":"Davy Universe is a Milano based rap/hip hop artist. For his song “Aqcuazzone” he wanted a video that would convey a certain type of confidence and a feeling of “he made it”.","concept":"“Acquazzone” is more stripped-back and cold than most of his videos. A woman in the video serves as the second lead: seductive, but always just out of reach. Everything feels rawer, the light is harsher, and the camera follows protagonists instead of leading them.","team":["Me","Not a Frat House"],"rows":[{"m":[["aqua-1",963,542,0]],"c":["Still with music video’s title"]},{"m":[["aqua-2",961,541,1]],"c":["Sequence - “Lights”"]},{"m":[["aqua-3",475,267,0],["aqua-4",474,267,0]],"c":["Still","Still"]},{"m":[["aqua-5",475,267,1],["aqua-6",473,266,0]],"c":["Sequence - “Tzaga”","Still"]},{"m":[["aqua-7",963,542,1]],"c":["Shot - “Camera spin”"]}],"collage":{"ar":"536/660","items":[{"k":"i","src":"aqua-c1","l":13.98,"t":4.08,"w":82.36,"h":33.13,"r":7.3},{"k":"i","src":"aqua-c2","l":57.47,"t":30.53,"w":36.45,"h":31.88,"r":0},{"k":"i","src":"aqua-c3","l":0.31,"t":11.03,"w":43.08,"h":28.97,"r":-1},{"k":"a","l":27.12,"t":76.96,"w":25.74,"h":12.67,"vw":138.1,"vh":83.6,"d":"M 0 27.79827880859375 C 11.056532859802246 23.356154441833496 54.80824279785156 -23.320256233215332 111.15498352050781 14.995028495788574 C 167.50172424316406 53.31031322479248 120.70775985717773 68.27466869354248 102.62626647949219 83.62223815917969 M 12.8 30.0 L 0.0 27.8 L 7.8 17.4"},{"k":"t","l":52.59,"t":90.11,"r":-19.3}]}}};
+  var proj=document.getElementById("view-proj"), tail=document.getElementById("proj-tail");
+  function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function media(m,inPair){var src="assets/"+m[0]+(m[3]?".mp4":".webp"),st="aspect-ratio:"+m[1]+"/"+m[2];
+    return '<figure class="ph" style="'+st+'">'+(m[3]?'<video src="'+src+'" muted loop playsinline preload="metadata" aria-label="Video clip"></video>':'<img src="'+src+'" alt="" loading="lazy" decoding="async">')+'</figure>';}
+  function renderPage(id){var d=PAGES[id],n=0,h=[];
+    h.push('<section class="p-head wrap"><h1 class="name">'+esc(d.title)+'</h1><p class="role">'+esc(d.role)+'</p>');
+    h.push('<div class="intro k-'+id+'"><div class="intro-text">'+
+      '<div><h3>About</h3><p>'+esc(d.about)+'</p></div>'+
+      '<div><h3>Concept</h3><p>'+esc(d.concept)+'</p></div>'+
+      '<div><h3>Team</h3><p>'+d.team.map(function(t){return '<span class="team-line">'+esc(t)+'</span>';}).join("")+'</p></div></div>');
+    h.push('<div class="collage k-'+id+'" aria-label="Inspiration collage" style="aspect-ratio:'+d.collage.ar+'">');
+    d.collage.items.forEach(function(it){var pos="left:"+it.l+"%;top:"+it.t+"%;";
+      if(it.k==="i")h.push('<figure class="ph ns" style="'+pos+'width:'+it.w+'%;height:'+it.h+'%'+(it.r?';transform:rotate('+it.r+'deg)':'')+'"><img src="assets/'+it.src+'.webp" alt=""></figure>');
+      else if(it.k==="a")h.push('<svg style="'+pos+'width:'+it.w+'%;height:'+it.h+'%;transform:matrix(-0.928,0.373,0.373,0.928,0,0)" viewBox="0 0 '+it.vw+' '+it.vh+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+it.d+'" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>');
+      else h.push('<span class="inspo" style="'+pos+'transform:translate(-50%,-50%) rotate('+it.r+'deg)">some inspo</span>');});
+    h.push('</div></div></section><div class="wrap rule-wrap"><hr class="rule to-grey"></div><section class="gallery-band"><div class="wrap">');
+    d.rows.forEach(function(r){
+      if(r.h){h.push('<h3 class="g-head">'+esc(r.h)+'</h3>');return;}
+      var pic=r.m.length>1?'<div class="g-pair" style="grid-template-columns:'+r.m.map(function(m){return m[1]+"fr";}).join(" ")+'">'+r.m.map(function(m){return media(m,true);}).join("")+'</div>':media(r.m[0]);
+      h.push('<div class="g-row">'+pic+'<div class="cap">'+r.c.map(function(c){n++;return '<span>'+n+'.<b>'+esc(c)+'</b></span>';}).join("")+'</div></div>');});
+    h.push('<p class="thanks">Thank You</p></div></section>');
+    proj.innerHTML=h.join("");itemCaps(proj);tieOf(proj);
+    proj.querySelectorAll("video").forEach(function(v){vio?vio.observe(v):v.play().catch(function(){});});}
+  // videos play only while on screen
+  var vio=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{rootMargin:"200px 0px"}):null;
+  document.querySelectorAll("#view-nafh video[muted]").forEach(function(v){vio?vio.observe(v):v.play().catch(function(){});});
+
+  // Pages
+  var home=document.getElementById("view-home"), nafh=document.getElementById("view-nafh");
+  // When the collage drops under the text, draw the "some inspo" arrow so it always points at the nearest reference image
+  var SVGNS="http://www.w3.org/2000/svg";
+  var INK={"kinem-c3":[0.12,0.091,0.89,0.903],"margins-c2":[0.013,0.0,1.0,0.997],"margins-c3":[0.093,0.057,0.954,0.973],"mudec-c3":[0.019,0.114,0.953,0.909],"mudec-c4":[0.0,0.017,0.981,0.925],"saknys-c2":[0.016,0.018,0.874,0.987],"saknys-c3":[0.037,0.125,1.0,0.895],"sissi-c2":[0.077,0.062,0.911,0.872],"sissi-c3":[0.007,0.002,1.0,1.0],"nafh-inspo-1":[0.004,0.0,0.996,0.997],"nafh-inspo-3":[0.049,0.036,0.971,0.959]}; // painted area of cut-out pictures (fractions of the image), measured from their transparency
+  function aimArrows(){var narrow=window.matchMedia("(max-width:720px)").matches;
+   document.querySelectorAll(".collage").forEach(function(c){
+    if(!c.offsetParent)return;var aim=c.querySelector("svg.aim"),lab=c.querySelector(".inspo");if(!lab)return;
+    if(!aim){aim=document.createElementNS(SVGNS,"svg");aim.setAttribute("class","aim");aim.setAttribute("aria-hidden","true");aim.appendChild(document.createElementNS(SVGNS,"path"));c.appendChild(aim);}
+    c.style.marginTop=c.style.marginBottom="";
+    var cb=c.getBoundingClientRect();if(!cb.width)return;var U=null,R=[];
+    // where each picture's visible part actually is: its painted area (ignoring transparent margins of cut-outs), turned by its own tilt
+    c.querySelectorAll("img").forEach(function(im){if(!im.complete&&!im.dataset.aimWait){im.dataset.aimWait="1";im.addEventListener("load",function(){aimArrows();},{once:true});}});
+    c.querySelectorAll("figure").forEach(function(f){var img=f.querySelector("img"),W=f.offsetWidth,H=f.offsetHeight;if(!img||!W)return;
+      var nw=img.naturalWidth||W,nh=img.naturalHeight||H,k=Math.min(W/nw,H/nh),w=nw*k,h=nh*k,ox=(W-w)/2,oy=(H-h)/2;
+      var key=(img.getAttribute("src")||"").replace(/^.*\//,"").replace(/\.\w+$/,""),A=INK[key]||[0,0,1,1];
+      if(f.dataset.rot==null){var m=/rotate\((-?[\d.]+)deg\)/.exec(f.style.transform||"");f.dataset.rot=m?m[1]:"0";}
+      var th=(+f.dataset.rot)*Math.PI/180,cs=Math.cos(th),sn=Math.sin(th),cx=f.offsetLeft+W/2,cy=f.offsetTop+H/2,xs=[],ys=[];
+      [[A[0],A[1]],[A[2],A[1]],[A[2],A[3]],[A[0],A[3]]].forEach(function(pt){var x=ox+pt[0]*w-W/2,y=oy+pt[1]*h-H/2;xs.push(cx+x*cs-y*sn);ys.push(cy+x*sn+y*cs);});
+      var q=[Math.min.apply(0,xs),Math.min.apply(0,ys),Math.max.apply(0,xs),Math.max.apply(0,ys)];R.push(q);
+      U=U?[Math.min(U[0],q[0]),Math.min(U[1],q[1]),Math.max(U[2],q[2]),Math.max(U[3],q[3])]:q;});
+    if(!U)return;
+    // lift the collage so the top of its highest picture lines up with the top of the role line (e.g. "Video Direction"), at every width
+    var role=c.closest(".p-head")&&c.closest(".p-head").querySelector(".role");
+    var phone=window.matchMedia("(max-width:480px)").matches;
+    if(phone)c.style.marginTop=(4-U[1])+"px"; // phone: pictures sit at the bottom beside Team, so just trim the space above them
+    else if(role)c.style.marginTop=(role.getBoundingClientRect().top-(cb.top+U[1]))+"px";
+    // and trim the empty space below the pictures
+    c.style.marginBottom=(-(cb.height-U[3]))+"px";
+    // "some inspo" sits just left of the pictures (never below the lowest one): two lines, two-thirds down when stacked; one line, low down when beside the text
+    lab.setAttribute("style","left:0;top:0;transform:none;"+(narrow?"white-space:normal;width:min-content;text-align:right;line-height:1.1":"white-space:nowrap"));
+    var lw=lab.offsetWidth,lh=lab.offsetHeight,want=U[1]+(U[3]-U[1])*(narrow?.62:.5)-lh/2; // beside the pictures, around their middle (not dropped to the bottom)
+    function freeLeft(top){var m=U[2];R.forEach(function(q){if(q[3]>top-4&&q[1]<top+lh+4)m=Math.min(m,q[0]);});return m;}
+    // pictures may run close to the text, so look for the nearest height (not below the lowest picture) with room for the label inside the collage
+    var gap=narrow?10:28; // space between "some inspo" and the pictures: bigger on larger screens
+    var top=want,best=null;
+    for(var d=0;d<=U[3]-U[1];d+=4){[want-d,want+d].forEach(function(y){if(best!==null||y<U[1]||y+lh>U[3])return;if(freeLeft(y)-gap-lw>=0)best=y;});if(best!==null)break;}
+    if(best!==null)top=best;
+    lab.style.left=(freeLeft(top)-gap-lw).toFixed(1)+"px";lab.style.top=top.toFixed(1)+"px";
+    // always a little tilted: the angle from Figma, kept within ±12°
+    var tm=/rotate\((-?[\d.]+)deg\)/.exec(lab.dataset.css||""),ta=tm?+tm[1]:-8;ta=Math.max(-12,Math.min(12,ta))||-8;
+    lab.style.transformOrigin="center";lab.style.transform="rotate("+ta+"deg)";
+    return; // no arrow
+    var lb=lab.getBoundingClientRect();
+    aim.setAttribute("viewBox","0 0 "+cb.width+" "+cb.height);
+    var lx=lb.left-cb.left+lb.width/2,ly=lb.top-cb.top+lb.height/2,best=null;
+    R.forEach(function(q){var x0=q[0],y0=q[1],w=q[2]-q[0],h=q[3]-q[1],ix=w*.3,iy=h*.3;
+      var tx=Math.min(Math.max(lx,x0+ix),x0+w-ix),ty=Math.min(Math.max(ly,y0+iy),y0+h-iy),d=Math.hypot(tx-lx,ty-ly);
+      if(!best||d<best.d)best={x:tx,y:ty,d:d,r:q};});
+    var dx=best.x-lx,dy=best.y-ly,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;
+    // start just outside the label, stop at the picture's edge (never shorter than ~50px)
+    var t=Math.min(lb.width/2/Math.max(Math.abs(dx),.001),lb.height/2/Math.max(Math.abs(dy),.001))*len+5;
+    var sx=lx+ux*t,sy=ly+uy*t,Q=best.r,te=0;
+    [[Q[0],ux,lx],[Q[2],ux,lx],[Q[1],uy,ly],[Q[3],uy,ly]].forEach(function(q){if(Math.abs(q[1])>.001){var k=(q[0]-q[2])/q[1];var px=lx+ux*k,py=ly+uy*k;if(k>t&&px>=Q[0]-1&&px<=Q[2]+1&&py>=Q[1]-1&&py<=Q[3]+1&&(te===0||k<te))te=k;}});
+    var tEnd=Math.min(Math.max((te||len)-6,t+(narrow?70:52)),len);
+    var ex=lx+ux*tEnd,ey=ly+uy*tEnd,L=Math.hypot(ex-sx,ey-sy);
+    // one smooth bezier arc that bows upward, with an even arrowhead
+    var nx=-(ey-sy)/(L||1),ny=(ex-sx)/(L||1),sg=ny>0?-1:1,b=L*.22*sg;
+    var c1x=sx+(ex-sx)*.3+nx*b,c1y=sy+(ey-sy)*.3+ny*b,c2x=sx+(ex-sx)*.72+nx*b*.8,c2y=sy+(ey-sy)*.72+ny*b*.8;
+    var a=Math.atan2(ey-c2y,ex-c2x),p1=[ex-10*Math.cos(a-.45),ey-10*Math.sin(a-.45)],p2=[ex-10*Math.cos(a+.45),ey-10*Math.sin(a+.45)];
+    var f=function(n){return n.toFixed(1);};
+    var path=aim.firstChild;path.setAttribute("d","M"+f(sx)+" "+f(sy)+"C"+f(c1x)+" "+f(c1y)+" "+f(c2x)+" "+f(c2y)+" "+f(ex)+" "+f(ey)+"M"+f(p1[0])+" "+f(p1[1])+"L"+f(ex)+" "+f(ey)+"L"+f(p2[0])+" "+f(p2[1]));
+    path.setAttribute("fill","none");path.setAttribute("stroke","#000");path.setAttribute("stroke-width","2.5");path.setAttribute("stroke-linecap","round");path.setAttribute("stroke-linejoin","round");});}
+  // scrolling turns each inspo picture up to 15° on top of its own tilt from Figma: the right-bottom picture turns right 15°, the widest of the others turns left 15°, the rest (the left picture) turn left 10°; all grow 3%
+  var tiltRAF=0,reduceTilt=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tilt(){tiltRAF=0;document.querySelectorAll(".collage").forEach(function(c){if(!c.offsetParent)return;
+    var r=c.getBoundingClientRect(),p=Math.max(0,Math.min(1,window.scrollY/Math.max(1,r.bottom+window.scrollY)));
+    var figs=[].slice.call(c.querySelectorAll("figure")),rb=0,wide=-1;
+    figs.forEach(function(f,i){var a=figs[rb];if(f.offsetLeft+f.offsetWidth/2+f.offsetTop+f.offsetHeight/2>a.offsetLeft+a.offsetWidth/2+a.offsetTop+a.offsetHeight/2)rb=i;}); // right-bottom picture
+    figs.forEach(function(f,i){if(i!==rb&&(wide<0||f.offsetWidth/f.offsetHeight>figs[wide].offsetWidth/figs[wide].offsetHeight))wide=i;}); // widest of the others
+    figs.forEach(function(f,i){
+      if(f.dataset.rot==null){var m=/rotate\((-?[\d.]+)deg\)/.exec(f.style.transform||"");f.dataset.rot=m?m[1]:"0";}
+      f.style.transform="rotate("+(+f.dataset.rot+(i===wide?-15:i===rb?15:-10)*p).toFixed(2)+"deg) scale("+(1+.03*p).toFixed(4)+")";});});}
+  if(!reduceTilt){window.addEventListener("scroll",function(){if(!tiltRAF)tiltRAF=requestAnimationFrame(tilt);},{passive:true});window.addEventListener("hashchange",function(){setTimeout(tilt,0);});}
+  window.addEventListener("resize",aimArrows);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(aimArrows);
+
+  // give every gallery picture its own copy of its caption (shown under it on narrow screens)
+  function itemCaps(root){root.querySelectorAll(".g-row").forEach(function(r){if(r.dataset.ic)return;r.dataset.ic="1";
+    var figs=[].slice.call(r.querySelectorAll("figure.ph")),caps=[].slice.call(r.querySelectorAll(".cap>span"));if(figs.length===1)r.classList.add("single");
+    figs.forEach(function(f,i){if(!caps[i])return;var w=document.createElement("div");w.className="g-item";f.parentNode.insertBefore(w,f);w.appendChild(f);
+      var c=document.createElement("p");c.className="cap-i";c.innerHTML=caps[i].innerHTML;w.appendChild(c);});});}
+  itemCaps(document);
+  // never leave "of" hanging at the end of a line in the intro text: tie it to the word after it
+  function tieOf(root){root.querySelectorAll(".intro p").forEach(function(p){var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),n;
+    var ns=[];while((n=w.nextNode()))ns.push(n);
+    ns.forEach(function(n){n.nodeValue=n.nodeValue.replace(/(^|\s)of /gi,"$1of\u00a0");
+      // "of “quote”": open the space before the quote up by half (e.g. a feeling of “he made it”)
+      var i=n.nodeValue.indexOf("of\u00a0\u201c");
+      if(i>-1){var rest=n.splitText(i+3),sp=document.createElement("span");sp.style.marginLeft=".12em";rest.parentNode.insertBefore(sp,rest);}});});}
+  tieOf(document);
+
+  var shown="";
+  function route(){var id=location.hash.slice(1),isN=id==="nafh",isP=!isN&&PAGES.hasOwnProperty(id);
+    nafh.hidden=!isN;home.hidden=isN||isP;proj.hidden=!isP;tail.hidden=!(isN||isP);
+    if(isP&&shown!==id)renderPage(id);
+    if(!isP&&shown&&shown!=="nafh"){proj.innerHTML="";}
+    if((isN||isP)&&shown!==id){buildCarousel(id);setTimeout(arrows,0);}
+    shown=isN||isP?id:"";
+    setTimeout(aimArrows,0);
+    if(location.hash==="#projects"&&home.hidden===false)return;window.scrollTo(0,0);}
+  document.getElementById("foot-projects").addEventListener("click",function(e){if(!home.hidden)return;e.preventDefault();location.hash="";setTimeout(function(){document.getElementById("projects").scrollIntoView();},0);});
+  window.addEventListener("hashchange",route); route();
+})();
+</script>
+</body>
+</html>
