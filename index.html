@@ -328,6 +328,12 @@ html{scrollbar-gutter:stable} /* opening the viewer locks scrolling; this keeps 
 .ld-text{white-space:nowrap;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em;text-decoration-color:transparent;transition:text-decoration-color .25s}
 #loader.ready .ld-name{color:var(--blue);cursor:pointer}
 #loader.ready .ld-text{text-decoration-color:var(--blue)} /* the underline fades in together with the blue (same .25s), like a link */
+/* while loading, a short black underline glides back and forth under the name: a see-through copy of the name whose own underline is cut down to a moving slice,
+   so it sits exactly where the blue one will; when ready it stretches out to the full width and turns blue */
+.ld-text{position:relative}
+.ld-run{position:absolute;left:0;top:0;width:100%;color:transparent;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em;text-decoration-color:var(--black);clip-path:inset(-.5em 70% -.5em 0);animation:ld-run 1.1s cubic-bezier(.45,0,.55,1) infinite alternate;transition:text-decoration-color .25s;pointer-events:none;user-select:none}
+@keyframes ld-run{from{clip-path:inset(-.5em 70% -.5em 0)}to{clip-path:inset(-.5em 0 -.5em 70%)}}
+#loader.ready .ld-run{text-decoration-color:var(--blue)}
 #loader.ready .ld-name:hover{opacity:.85}
 @media (max-width:460px){.ld-name{font-size:38px}}
 @media (max-width:359px){.ld-name{font-size:31px}}
@@ -335,7 +341,7 @@ html{scrollbar-gutter:stable} /* opening the viewer locks scrolling; this keeps 
 .ld-face.on{opacity:1} /* appears once the first face has loaded */
 .ld-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .ld-face img{opacity:0}.ld-face img.cur{opacity:1} /* one face at a time: the next one in line at every hit, then round again */
-@media (prefers-reduced-motion:reduce){#loader,.ld-name,.ld-face{transition:none}}
+@media (prefers-reduced-motion:reduce){#loader,.ld-name,.ld-face{transition:none}.ld-run{display:none}}
 /* design helper: current window width and which layout is showing */
 /* Project pages built from data: same system as NAFH */
 .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -361,7 +367,7 @@ html{scrollbar-gutter:stable} /* opening the viewer locks scrolling; this keeps 
 <!-- Loading screen #4 (no underline): the name sits still while the head bounces around like the DVD logo,
      swapping faces whenever it hits a wall or the name; when loaded the name turns blue and is pressed to enter -->
 <div id="loader" role="dialog" aria-modal="true" aria-label="Loading Lukas Urbsys portfolio">
-  <button type="button" class="ld-name" id="ld-enter" disabled><span class="ld-text">LUKAS URBSYS</span></button>
+  <button type="button" class="ld-name" id="ld-enter" disabled><span class="ld-text">LUKAS URBSYS<span class="ld-run" aria-hidden="true">LUKAS URBSYS</span></span></button>
   <div class="ld-face" id="ld-face" aria-hidden="true"><img class="cur" src="assets/ld-face-1.webp" alt="" fetchpriority="high"><img src="assets/ld-face-2.webp" alt=""><img src="assets/ld-face-3.webp" alt=""><img src="assets/ld-face-4.webp" alt=""><img src="assets/ld-face-5.webp" alt=""></div>
 </div>
 
@@ -568,7 +574,10 @@ html{scrollbar-gutter:stable} /* opening the viewer locks scrolling; this keeps 
     var slow=false;
     // no underline: the name turns blue and can be pressed once everything has loaded (and the head has bounced for at least ~2.8s)
     var MIN=slow?8000:2800;
-    function ready(){done=true;ld.classList.add("ready");btn.disabled=false;btn.setAttribute("aria-label","Enter the site");}
+    var run=ld.querySelector(".ld-run");
+    function ready(){done=true;ld.classList.add("ready");btn.disabled=false;btn.setAttribute("aria-label","Enter the site");
+      // the moving underline stretches out from wherever it is to the full width
+      if(run&&run.animate&&!reduce){var cp=getComputedStyle(run).clipPath;run.style.animation="none";run.animate([{clipPath:cp},{clipPath:"inset(-.5em 0 -.5em 0)"}],{duration:320,easing:"cubic-bezier(.3,0,.2,1)",fill:"forwards"});}}
     var corner=false;
     // bouncing heads: the main head, plus ten more every time it hits a corner perfectly (like the DVD logo)
     var W=innerWidth,H=innerHeight,fw=face.offsetWidth,fh=face.offsetHeight;
