@@ -166,7 +166,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .me-small .face-hover{opacity:0;transition:opacity .15s}
 .me-small:hover .face-hover,.me-small:focus-visible .face-hover,.me-small:active .face-hover,.me-small.pressed .face-hover{opacity:1}
 /* touch screens: no hover face, so iPhone opens About Me on the first tap (the face swaps as it opens) */
-@media (hover:none){.me:hover .face-hover,.me-small:hover .face-hover{opacity:0}.me:active .face-hover,.me-small:active .face-hover,.me.pressed .face-hover,.me-small.pressed .face-hover{opacity:1}}
+@media (hover:none){.me .face-hover,.me-small .face-hover{transition:none}.me:hover .face-hover,.me-small:hover .face-hover,.me:active .face-hover,.me-small:active .face-hover{opacity:0}.me.pressed .face-hover,.me-small.pressed .face-hover{opacity:1}} /* touch: nothing changes until the tap opens About Me, then the face swaps */
+.me,.me-small{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .foot .me-small .ph{position:absolute;left:16.6%;top:10.9%;width:66.8%;height:78.4%;transform:rotate(31.8deg)}
 .foot-text{width:max-content;max-width:100%;display:flex;flex-direction:column}
 .foot-row{width:0;min-width:100%;min-height:100px;display:flex;justify-content:space-between;align-items:flex-end;align-items:last baseline;gap:8px 32px;padding-bottom:10px} /* PROJECTS and the (last) contact line share one baseline */
@@ -271,7 +272,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (min-width:481px) and (max-width:720px){.intro p{font-size:13px;line-height:17px;--lh:17px}}
 /* paragraph leading: tablet / small laptop 19px, desktop 23px */
 @media (min-width:721px) and (max-width:1100px){.intro p{line-height:19px;--lh:19px;max-width:min(calc(100% - 30px), calc(38em - 30px))}} /* small laptop: paragraph box 30px narrower */
-@media (max-width:480px){.intro p{line-height:19px;--lh:19px}#cols{gap:12px}.more .row{gap:12px}#more-row{--car-s:.8}#more-row .frame{padding:10px}.intro-text>div:last-child p{font-size:12px;line-height:16px;--lh:16px}} /* phone: 12px between projects side by side; carousel buttons 20% smaller */
+@media (max-width:480px){.intro p{font-size:16px;line-height:22px;--lh:22px}#cols{gap:12px}.more .row{gap:12px}#more-row{--car-s:.8}#more-row .frame{padding:10px}.intro-text>div:last-child p{font-size:12px;line-height:16px;--lh:16px}} /* phone: About and Concept text 16px (2 up from 14); 12px between projects side by side; carousel buttons 20% smaller */
 @media (min-width:1101px){.intro p{line-height:20px;--lh:20px}}
 @media (min-width:721px){.intro{grid-template-columns:minmax(0,1fr) clamp(211px,22.44vw,389px)}.collage{width:min(389px,100%)}} /* small laptop and desktop: inspo collage grows smoothly from 211px to 389px */
 @media (min-width:1101px){.intro{grid-template-columns:minmax(0,1fr) clamp(211px,21.32vw,370px)}.collage{width:min(370px,100%)}} /* desktop: inspo collage 5% smaller */
@@ -324,14 +325,14 @@ html{scrollbar-gutter:stable} /* opening the viewer locks scrolling; this keeps 
 /* loading screen */
 #loader{position:fixed;inset:0;z-index:80;background:var(--white);overflow:hidden;display:grid;place-items:center;padding:0 var(--gutter-r) 0 var(--gutter-l);transition:opacity .5s ease}
 #loader.out{opacity:0;pointer-events:none}
-.ld-name{position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:stretch;font-weight:700;font-size:clamp(44px,calc(5.6vw - 4px),92px);line-height:.95;color:var(--black);cursor:default;transition:color .25s}
+.ld-name{position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:stretch;font-weight:700;font-size:clamp(44px,calc(5.6vw - 4px),92px);line-height:.95;color:var(--black);cursor:default;transition:color .7s cubic-bezier(.4,0,.2,1)}
 .ld-text{white-space:nowrap;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em;text-decoration-color:transparent;transition:text-decoration-color .25s}
 #loader.ready .ld-name{color:var(--blue);cursor:pointer}
-#loader.ready .ld-text{text-decoration-color:var(--blue)} /* the underline fades in together with the blue (same .25s), like a link */
+#loader.lined .ld-text{text-decoration-color:var(--blue)} /* switched on once the moving underline has stretched out over it (they look identical), so there is no jump */
 /* while loading, a short black underline glides back and forth under the name: a see-through copy of the name whose own underline is cut down to a moving slice,
    so it sits exactly where the blue one will; when ready it stretches out to the full width and turns blue */
 .ld-text{position:relative}
-.ld-run{position:absolute;left:0;top:0;width:100%;color:transparent;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em;text-decoration-color:var(--black);clip-path:inset(-.5em 70% -.5em 0);animation:ld-run 1.1s cubic-bezier(.45,0,.55,1) infinite alternate;transition:text-decoration-color .25s;pointer-events:none;user-select:none}
+.ld-run{position:absolute;left:0;top:0;width:100%;color:transparent;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em;text-decoration-color:var(--black);clip-path:inset(-.5em 70% -.5em 0);animation:ld-run 1.1s cubic-bezier(.45,0,.55,1) infinite alternate;transition:text-decoration-color .7s cubic-bezier(.4,0,.2,1);pointer-events:none;user-select:none}
 @keyframes ld-run{from{clip-path:inset(-.5em 70% -.5em 0)}to{clip-path:inset(-.5em 0 -.5em 70%)}}
 #loader.ready .ld-run{text-decoration-color:var(--blue)}
 #loader.ready .ld-name:hover{opacity:.85}
@@ -577,7 +578,9 @@ html{scrollbar-gutter:stable} /* opening the viewer locks scrolling; this keeps 
     var run=ld.querySelector(".ld-run");
     function ready(){done=true;ld.classList.add("ready");btn.disabled=false;btn.setAttribute("aria-label","Enter the site");
       // the moving underline stretches out from wherever it is to the full width
-      if(run&&run.animate&&!reduce){var cp=getComputedStyle(run).clipPath;run.style.animation="none";run.animate([{clipPath:cp},{clipPath:"inset(-.5em 0 -.5em 0)"}],{duration:320,easing:"cubic-bezier(.3,0,.2,1)",fill:"forwards"});}}
+      if(run&&run.animate&&!reduce){var cp=getComputedStyle(run).clipPath;run.style.animation="none";
+        var an=run.animate([{clipPath:cp},{clipPath:"inset(-.5em 0 -.5em 0)"}],{duration:700,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"});an.onfinish=function(){ld.classList.add("lined");};}
+      else ld.classList.add("lined");}
     var corner=false;
     // bouncing heads: the main head, plus ten more every time it hits a corner perfectly (like the DVD logo)
     var W=innerWidth,H=innerHeight,fw=face.offsetWidth,fh=face.offsetHeight;
@@ -856,7 +859,13 @@ html{scrollbar-gutter:stable} /* opening the viewer locks scrolling; this keeps 
   var heads=document.querySelectorAll(".me,.me-small");
   function openAbout(){heads.forEach(function(h){h.classList.add("pressed");});last=document.activeElement;about.hidden=false;about.querySelector(".win").focus({preventScroll:true});}
   function closeAbout(){heads.forEach(function(h){h.classList.remove("pressed");});about.hidden=true;abShow(null);abPics.forEach(function(i){i.style.zIndex="";});abZ=0;if(last)last.focus();}
-  document.querySelectorAll(".open-about").forEach(function(b){b.addEventListener("click",openAbout);});
+  document.querySelectorAll(".open-about").forEach(function(b){b.addEventListener("click",openAbout);
+    // phones: a tap opens About Me right when the finger lifts (iPhone Safari can otherwise swallow the click); a swipe to scroll doesn't count
+    var t0=null;
+    b.addEventListener("touchstart",function(e){var t=e.touches[0];t0=e.touches.length===1?{x:t.clientX,y:t.clientY,t:Date.now()}:null;},{passive:true});
+    b.addEventListener("touchmove",function(e){if(!t0)return;var t=e.touches[0];if(Math.abs(t.clientX-t0.x)>10||Math.abs(t.clientY-t0.y)>10)t0=null;},{passive:true});
+    b.addEventListener("touchcancel",function(){t0=null;});
+    b.addEventListener("touchend",function(e){if(!t0)return;var quick=Date.now()-t0.t<800;t0=null;if(!quick||!about.hidden)return;e.preventDefault();openAbout();});});
   document.getElementById("about-close").addEventListener("click",closeAbout);
   about.addEventListener("click",function(e){if(e.target===about)closeAbout();});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!about.hidden)closeAbout();});
