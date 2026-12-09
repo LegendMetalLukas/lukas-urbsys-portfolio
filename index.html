@@ -569,32 +569,51 @@ html{scrollbar-gutter:stable} /* opening the viewer locks scrolling; this keeps 
     // no underline: the name turns blue and can be pressed once everything has loaded (and the head has bounced for at least ~2.8s)
     var MIN=slow?8000:2800;
     function ready(){done=true;ld.classList.add("ready");btn.disabled=false;btn.setAttribute("aria-label","Enter the site");}
-    // bouncing head
+    var corner=false;
+    // bouncing heads: the main head, plus ten more every time it hits a corner perfectly (like the DVD logo)
     var W=innerWidth,H=innerHeight,fw=face.offsetWidth,fh=face.offsetHeight;
-    var x=Math.random()*(W-fw),y=Math.random()<.5?Math.random()*H*.2:H-fh-Math.random()*H*.2; // start above or below the name
-    var dx=Math.random()<.5?1:-1,dy=y<H/2?1:-1,a=Math.PI/4+(Math.random()-.5)*.3,vx=dx*Math.cos(a),vy=dy*Math.sin(a);
+    function head(el,fi){return {el:el,imgs:[].slice.call(el.querySelectorAll("img")),fi:fi,x:0,y:0,vx:0,vy:0,k:1,boost:0};}
+    var me=head(face,0),heads=[me];
+    me.x=Math.random()*(W-fw);me.y=Math.random()<.5?Math.random()*H*.2:H-fh-Math.random()*H*.2; // start above or below the name
+    var dx=Math.random()<.5?1:-1,dy=me.y<H/2?1:-1,a=Math.PI/4+(Math.random()-.5)*.3;me.vx=dx*Math.cos(a);me.vy=dy*Math.sin(a);
     function speed(){return Math.max(140,Math.min(W,H)*.36);} // px per second, same as #3
     window.addEventListener("resize",function(){W=innerWidth;H=innerHeight;fw=face.offsetWidth;fh=face.offsetHeight;});
-    function place(){face.style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px)";}
-    var faces=[].slice.call(face.querySelectorAll("img"));
-    function faceReady(){if(faces[0].complete&&faces[0].naturalWidth)face.classList.add("on");}
-    var fi=0;function nextFace(){for(var k=1;k<=faces.length;k++){var n=(fi+k)%faces.length;if(faces[n].complete&&faces[n].naturalWidth){faces[fi].classList.remove("cur");fi=n;faces[fi].classList.add("cur");return;}}}
-    faces.forEach(function(im){im.addEventListener("load",faceReady);});faceReady();
-    function bounce(dt){var v=speed(),hit=false;x+=vx*v*dt;y+=vy*v*dt;
-      if(x<=0){x=0;vx=Math.abs(vx);hit=true;}else if(x>=W-fw){x=W-fw;vx=-Math.abs(vx);hit=true;}
-      if(y<=0){y=0;vy=Math.abs(vy);hit=true;}else if(y>=H-fh){y=H-fh;vy=-Math.abs(vy);hit=true;}
+    function place(h){h.el.style.transform="translate("+h.x.toFixed(1)+"px,"+h.y.toFixed(1)+"px)";}
+    function ok(im){return im.complete&&im.naturalWidth;}
+    function faceReady(){if(ok(me.imgs[0]))face.classList.add("on");}
+    function nextFace(h){for(var k=1;k<=h.imgs.length;k++){var n=(h.fi+k)%h.imgs.length;if(ok(h.imgs[n])){h.imgs[h.fi].classList.remove("cur");h.fi=n;h.imgs[n].classList.add("cur");return;}}}
+    me.imgs.forEach(function(im){im.addEventListener("load",faceReady);});faceReady();
+    var TOL=6,EXTRA=10,MAXH=41,lastCorner=-1e9; // "perfectly" = within 6px of the corner; at most 40 extra heads
+    function bounce(h,dt,r){var v=speed()*h.k*(1+h.boost),wx=false,wy=false,hit=false;
+      if(h.boost>0)h.boost=Math.max(0,h.boost-dt*2); // launched heads shoot out fast, then settle to normal speed
+      h.x+=h.vx*v*dt;h.y+=h.vy*v*dt;
+      if(h.x<=0){h.x=0;h.vx=Math.abs(h.vx);wx=true;}else if(h.x>=W-fw){h.x=W-fw;h.vx=-Math.abs(h.vx);wx=true;}
+      if(h.y<=0){h.y=0;h.vy=Math.abs(h.vy);wy=true;}else if(h.y>=H-fh){h.y=H-fh;h.vy=-Math.abs(h.vy);wy=true;}
       // bounce off the name (its box, underline included)
-      var r=btn.getBoundingClientRect();
-      if(x<r.right&&x+fw>r.left&&y<r.bottom&&y+fh>r.top){
-        var pl=x+fw-r.left,pr=r.right-x,pt=y+fh-r.top,pb=r.bottom-y,m=Math.min(pl,pr,pt,pb);
-        if(m===pl){x=r.left-fw;vx=-Math.abs(vx);}else if(m===pr){x=r.right;vx=Math.abs(vx);}else if(m===pt){y=r.top-fh;vy=-Math.abs(vy);}else{y=r.bottom;vy=Math.abs(vy);}
+      if(h.x<r.right&&h.x+fw>r.left&&h.y<r.bottom&&h.y+fh>r.top){
+        var pl=h.x+fw-r.left,pr=r.right-h.x,pt=h.y+fh-r.top,pb=r.bottom-h.y,m=Math.min(pl,pr,pt,pb);
+        if(m===pl){h.x=r.left-fw;h.vx=-Math.abs(h.vx);}else if(m===pr){h.x=r.right;h.vx=Math.abs(h.vx);}else if(m===pt){h.y=r.top-fh;h.vy=-Math.abs(h.vy);}else{h.y=r.bottom;h.vy=Math.abs(h.vy);}
         hit=true;}
-      if(hit)nextFace();place();}
+      if(wx||wy||hit)nextFace(h);place(h);
+      return (wx&&(h.y<=TOL||h.y>=H-fh-TOL))||(wy&&(h.x<=TOL||h.x>=W-fw-TOL));} // true = a perfect corner hit
+    // ten more heads fan out of the corner, each starting on a different face
+    function launch(){var cx=me.x<W/2?1:-1,cy=me.y<H/2?1:-1,have=me.imgs.map(function(im,i){return ok(im)?i:-1;}).filter(function(i){return i>=0;});
+      for(var i=0;i<EXTRA&&heads.length<MAXH;i++){var el=face.cloneNode(true);el.removeAttribute("id");el.classList.add("on");
+        var h=head(el,have[(me.fi+1+i)%have.length]);h.imgs.forEach(function(im){im.classList.remove("cur");});h.imgs[h.fi].classList.add("cur");
+        var ang=(12+66*(i+.5)/EXTRA+(Math.random()-.5)*6)*Math.PI/180; // spread between ~12° and ~78°, all pointing away from the corner
+        h.vx=cx*Math.cos(ang);h.vy=cy*Math.sin(ang);h.k=.85+Math.random()*.3;h.boost=1.2;h.x=me.x;h.y=me.y;
+        ld.insertBefore(el,face);place(h);heads.push(h); // inserted before the main head, so it stays on top
+        if(el.animate)el.animate([{scale:.3,opacity:0},{scale:1,opacity:1}],{duration:380,easing:"cubic-bezier(.2,1.3,.4,1)"});}}
+    // #corner: once the head shows, put it on a straight line into the nearest free corner
+    var aimed=!corner;function aim(r){var below=H-fh-r.bottom,above=r.top-fh,dn=below>=above,g=Math.max(0,(dn?below:above)-2);
+      var L=speed()*1.1,ddy=Math.min(g,L*.7),ddx=Math.min((W-fw)*.9,Math.sqrt(Math.max(0,L*L-ddy*ddy))),n=Math.hypot(ddx,ddy)||1,sx=dx>0?1:-1,sy=dn?1:-1; // about 1.1s away
+      me.vx=sx*ddx/n;me.vy=sy*ddy/n;me.x=(sx>0?W-fw:0)-sx*ddx;me.y=(sy>0?H-fh:0)-sy*ddy;aimed=true;}
     function tick(now){if(gone)return;var dt=Math.min(50,now-last)/1000;last=now;measure();
-      if(!reduce)bounce(dt);
+      if(!reduce){var r=btn.getBoundingClientRect(),on=face.classList.contains("on");if(!aimed&&on)aim(r);
+        for(var i=0;i<heads.length;i++){if(bounce(heads[i],dt,r)&&i===0&&on&&now-lastCorner>1000){lastCorner=now;launch();}}}
       if(!done&&target>=1&&(reduce||now-t0>=MIN))ready();
       requestAnimationFrame(tick);}
-    if(reduce){x=W*.1;y=H*.1;}place();requestAnimationFrame(tick);
+    if(reduce){me.x=W*.1;me.y=H*.1;}place(me);requestAnimationFrame(tick);
     btn.addEventListener("click",function(){if(!done)return;ld.classList.add("out");root.style.overflow="";setTimeout(function(){gone=true;ld.remove();},reduce?0:520);});
   })();
 
