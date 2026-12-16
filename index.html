@@ -243,8 +243,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .g-row{display:grid;grid-template-columns:minmax(0,962px) minmax(0,309px);gap:10px;margin-bottom:11px}
 .g-pair{display:grid;grid-template-columns:481fr 471fr;gap:10px}
 .cap{font-size:12px;line-height:1.3;display:flex;flex-direction:column;gap:8px;padding-top:2px}
-.cap span{display:flex;flex-wrap:wrap;column-gap:5px;row-gap:1px}
-.cap .side{display:block;flex-basis:100%;line-height:0;padding-block:3px 2px} /* a small arrow (← left picture, → right picture) on its own line above the description, same drawing as the carousel arrows */
+.cap span{display:flex;align-items:flex-start;column-gap:6px}
+.cap .side{display:block;flex:0 0 auto;line-height:0;padding-top:3.5px} /* a small arrow (← left picture, → right picture) in front of the description; wrapped lines stay lined up after it. Same drawing as the carousel arrows */
 .cap .side svg{display:block;width:18px;height:9px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .cap-i .side,.lb-cap .side{display:none} /* phones (one picture per row) and the picture viewer: description only */
 .cap b{font-weight:400}
