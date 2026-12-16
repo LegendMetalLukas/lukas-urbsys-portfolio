@@ -140,8 +140,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .card.soon .frame .ph img,.card.soon:hover .frame .ph img{filter:grayscale(.6) brightness(.9);opacity:.5} /* a little colour left */
 /* on hover it presses down slightly, but its shadow stays black (never blue like the projects that open a page) */
 @media (hover:hover){
-.card.soon:hover .frame,.card.soon:focus-visible .frame{transform:scale(.99);filter:drop-shadow(4.4px 4.4px 2.5px rgba(0,0,0,.68))}
-#cols .card.soon:hover .frame,#cols .card.soon:focus-visible .frame,#more-row .card.soon:hover .frame,#more-row .card.soon:focus-visible .frame{transform:scale(.99);filter:drop-shadow(2.85px 2.85px 1.45px rgba(0,0,0,.68))}}
+.card.soon:hover .frame,.card.soon:focus-visible .frame{transform:scale(.996);filter:drop-shadow(4.4px 4.4px 2.5px rgba(0,0,0,.68))}
+#cols .card.soon:hover .frame,#cols .card.soon:focus-visible .frame,#more-row .card.soon:hover .frame,#more-row .card.soon:focus-visible .frame{transform:scale(.996);filter:drop-shadow(2.85px 2.85px 1.45px rgba(0,0,0,.68))}}
 /* its hover preview gets a light dark tint and "Coming Soon" in the middle */
 .overview .pv-soon{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:rgba(0,0,0,.22);color:#fff;font-weight:700;font-size:clamp(20px,2vw,30px);text-shadow:0 1px 6px rgba(0,0,0,.45);pointer-events:none}
 .overview{visibility:hidden;opacity:0;transition:opacity .15s,visibility 0s .15s;position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);background:var(--panel);border:5px solid var(--blue);box-shadow:5px 4px 16px rgba(0,0,0,.8);min-height:324px;padding:17px 22px;margin-top:3px}
