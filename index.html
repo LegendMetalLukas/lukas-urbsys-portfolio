@@ -919,8 +919,9 @@ html{scrollbar-gutter:stable} /* opening the viewer locks scrolling; this keeps 
   function media(m,inPair){var src="assets/"+m[0]+(m[3]?".mp4":".webp"),st="aspect-ratio:"+m[1]+"/"+m[2];
     return '<figure class="ph" style="'+st+'">'+(m[3]?'<video src="'+src+'" muted loop playsinline preload="metadata" aria-label="Video clip"></video>':'<img src="'+src+'" alt="" loading="lazy" decoding="async">')+'</figure>';}
   // credit line at the end of each project page: “Project”, A, B and C by Lukas Urbsys
-  var CREDITS={nafh:["Graphic Design"],aqua:["Direction","Editing"],saknys:["Direction","Videography","Editing"],mudec:["Graphic Design"],sissi:["Graphic Design"],kinem:["Graphic Design"],margins:["Co-Direction","Editing"]};
-  function creditLine(id){var c=CREDITS[id]||[],t=P[id]?P[id].t:"";var w=c.length>1?c.slice(0,-1).join(", ")+" and "+c[c.length-1]:(c[0]||"");return t+", "+w+" by Lukas Urbsys";}
+  var CREDITS={kinem:"Graphic design",mudec:"Graphic design",sissi:"Graphic design",nafh:"Motion graphics",aqua:"Directed and edited",margins:"Co-directed and edited",saknys:"Co-directed, shot and edited"};
+  var CREDIT_TITLE={margins:"“In the Margins”"}; // otherwise the title as on the project card
+  function creditLine(id){var t=CREDIT_TITLE[id]||(P[id]?P[id].t:"");return t+", "+(CREDITS[id]||"")+" by Lukas Urbsys";}
   function renderPage(id){var d=PAGES[id],n=0,h=[];
     h.push('<section class="p-head wrap"><h1 class="name">'+esc(d.title)+'</h1><p class="role">'+esc(d.role)+'</p>');
     h.push('<div class="intro k-'+id+'"><div class="intro-text">'+
