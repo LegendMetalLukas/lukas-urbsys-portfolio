@@ -138,9 +138,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .soon-tag{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;font-weight:700;font-size:clamp(16px,1.5vw,24px);color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.35);pointer-events:none}
 .card.soon .frame::before,.card.soon:hover .frame::before{opacity:1;background:rgba(0,0,0,.28)}
 .card.soon .frame .ph img,.card.soon:hover .frame .ph img{filter:grayscale(.6) brightness(.9);opacity:.5} /* a little colour left */
-/* always looks hovered: the blue hover shadow and the slight shrink of a hovered button */
-.card.soon .frame,.card.soon:hover .frame{filter:drop-shadow(4.4px 4.4px 2.5px rgba(0,30,255,.6));transform:scale(.994)}
-#cols .card.soon .frame,#cols .card.soon:hover .frame,#more-row .card.soon .frame,#more-row .card.soon:hover .frame{filter:drop-shadow(2.85px 2.85px 1.45px rgba(0,30,255,.6));transform:scale(.994)}
+/* on hover it presses down slightly, but its shadow stays black (never blue like the projects that open a page) */
+@media (hover:hover){
+.card.soon:hover .frame,.card.soon:focus-visible .frame{transform:scale(.99);filter:drop-shadow(4.4px 4.4px 2.5px rgba(0,0,0,.68))}
+#cols .card.soon:hover .frame,#cols .card.soon:focus-visible .frame,#more-row .card.soon:hover .frame,#more-row .card.soon:focus-visible .frame{transform:scale(.99);filter:drop-shadow(2.85px 2.85px 1.45px rgba(0,0,0,.68))}}
+/* its hover preview gets a light dark tint and "Coming Soon" in the middle */
+.overview .pv-soon{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:rgba(0,0,0,.22);color:#fff;font-weight:700;font-size:clamp(20px,2vw,30px);text-shadow:0 1px 6px rgba(0,0,0,.45);pointer-events:none}
 .overview{visibility:hidden;opacity:0;transition:opacity .15s,visibility 0s .15s;position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);background:var(--panel);border:5px solid var(--blue);box-shadow:5px 4px 16px rgba(0,0,0,.8);min-height:324px;padding:17px 22px;margin-top:3px}
 .overview.show{visibility:visible;opacity:1;transition:opacity .15s}
 .overview.vid{padding:0;min-height:0;border:0;--grow:min(30px,max(0px,calc(3.6vw - 16px)));width:calc(100% + var(--grow));margin-left:calc(-1 * var(--grow));box-shadow:none;filter:drop-shadow(6px 6px 3.5px rgba(0,0,0,.68))}
@@ -762,10 +765,10 @@ html{scrollbar-gutter:stable} /* opening the viewer locks scrolling; this keeps 
 
   // Hover overview panel
   var ov=document.getElementById("overview");
-  function show(id){var p=P[id];if(!p.page){hide();return;} /* no overview box for projects coming soon */ov.innerHTML="";var h=document.createElement("h2");h.textContent=p.t.replace(/[“”]/g,"");var ky=split(p.k);var m=document.createElement("p");m.className="meta";m.textContent=ky[0];var yr=document.createElement("p");yr.className="role";yr.textContent=ky[1];var r=document.createElement("p");r.className="role";r.textContent=p.r;var n=document.createElement("p");n.className="hint";n.textContent=p.page?"Click to open the project page.":"Project page coming soon.";var v=pvOf(id);ov.classList.toggle("vid",!!v);if(v){ov.appendChild(v);v.currentTime=0;var q=v.play();if(q&&q.catch)q.catch(function(){});}else{[h,m,r,yr,n].forEach(function(x){ov.appendChild(x);});}ov.classList.add("show");}
+  function show(id){var p=P[id];if(!p.page&&!PV[id]){hide();return;} /* no overview box for a project coming soon unless it has a preview */ov.innerHTML="";var h=document.createElement("h2");h.textContent=p.t.replace(/[“”]/g,"");var ky=split(p.k);var m=document.createElement("p");m.className="meta";m.textContent=ky[0];var yr=document.createElement("p");yr.className="role";yr.textContent=ky[1];var r=document.createElement("p");r.className="role";r.textContent=p.r;var n=document.createElement("p");n.className="hint";n.textContent=p.page?"Click to open the project page.":"Project page coming soon.";var v=pvOf(id);ov.classList.toggle("vid",!!v);if(v){ov.appendChild(v);if(!p.page){var cs=document.createElement("b");cs.className="pv-soon";cs.textContent="Coming Soon";ov.appendChild(cs);}v.currentTime=0;var q=v.play();if(q&&q.catch)q.catch(function(){});}else{[h,m,r,yr,n].forEach(function(x){ov.appendChild(x);});}ov.classList.add("show");}
   function hide(){ov.classList.remove("show");Object.keys(pvEls).forEach(function(k){pvEls[k].pause();});}
   // Preview videos (from the Previews folder) play at the top of the overview while a project is hovered; one video per project, kept so it stays loaded
-  var PV={nafh:1,kinem:1,aqua:1,mudec:1,margins:1,saknys:1,sissi:1},pvEls={};
+  var PV={nafh:1,kinem:1,aqua:1,mudec:1,margins:1,saknys:1,sissi:1,puff:1},pvEls={};
   function pvOf(id){if(!PV[id])return null;var v=pvEls[id];if(!v){v=document.createElement("video");v.className="pv";v.muted=true;v.setAttribute("muted","");v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="metadata";v.poster="assets/prev-"+id+".webp";v.src="assets/prev-"+id+".mp4";v.setAttribute("aria-hidden","true");pvEls[id]=v;}return v;}
   // warm them up once the page has settled, on screens wide enough to show the overview
   window.addEventListener("load",function(){if(!window.matchMedia("(min-width:721px) and (hover:hover)").matches)return;setTimeout(function(){Object.keys(PV).forEach(pvOf);},1500);});
