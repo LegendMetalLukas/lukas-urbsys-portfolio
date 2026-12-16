@@ -250,7 +250,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .cap b{font-weight:400}
 .logo-box{background:var(--white);aspect-ratio:962/461;display:grid;place-items:center}
 .logo-box .ph{width:77%;aspect-ratio:740/325}
-.thanks{text-align:center;font-size:18px;padding-block:130px 20px;margin:0}
+.thanks{text-align:center;font-size:14px;line-height:1.4;padding-block:130px 20px;margin:0;text-wrap:balance} /* end of each project: “Project”, what I did by Lukas Urbsys */
 /* each picture also carries its own caption; on narrow screens that one shows, starting at the picture's left edge */
 .g-item{min-width:0;display:flex;flex-direction:column}
 .cap-i{display:none;margin:5px 0 3px;font-size:12px;line-height:1.3;gap:8px}
@@ -482,7 +482,7 @@ html{scrollbar-gutter:stable} /* opening the viewer locks scrolling; this keeps 
         <figure class="ph sound" style="aspect-ratio:16/9"><video src="assets/nafh-brand.mp4" poster="assets/nafh-brand-poster.webp" playsinline preload="none" aria-label="Brand identity video, with sound"></video><button type="button" class="play" aria-label="Play the brand identity video with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button></figure>
         <div class="cap"><span><b>Brand Identity Video</b></span></div>
       </div>
-      <p class="thanks">Thank You</p>
+      <p class="thanks"></p>
     </div>
   </section>
 </main>
@@ -918,6 +918,9 @@ html{scrollbar-gutter:stable} /* opening the viewer locks scrolling; this keeps 
   function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
   function media(m,inPair){var src="assets/"+m[0]+(m[3]?".mp4":".webp"),st="aspect-ratio:"+m[1]+"/"+m[2];
     return '<figure class="ph" style="'+st+'">'+(m[3]?'<video src="'+src+'" muted loop playsinline preload="metadata" aria-label="Video clip"></video>':'<img src="'+src+'" alt="" loading="lazy" decoding="async">')+'</figure>';}
+  // credit line at the end of each project page: “Project”, A, B and C by Lukas Urbsys
+  var CREDITS={nafh:["Graphic Design"],aqua:["Direction","Editing"],saknys:["Direction","Videography","Editing"],mudec:["Graphic Design"],sissi:["Graphic Design"],kinem:["Graphic Design"],margins:["Co-Direction","Editing"]};
+  function creditLine(id){var c=CREDITS[id]||[],t=P[id]?P[id].t:"";var w=c.length>1?c.slice(0,-1).join(", ")+" and "+c[c.length-1]:(c[0]||"");return t+", "+w+" by Lukas Urbsys";}
   function renderPage(id){var d=PAGES[id],n=0,h=[];
     h.push('<section class="p-head wrap"><h1 class="name">'+esc(d.title)+'</h1><p class="role">'+esc(d.role)+'</p>');
     h.push('<div class="intro k-'+id+'"><div class="intro-text">'+
@@ -935,7 +938,7 @@ html{scrollbar-gutter:stable} /* opening the viewer locks scrolling; this keeps 
       var pic=r.m.length>1?'<div class="g-pair" style="grid-template-columns:'+r.m.map(function(m){return m[1]+"fr";}).join(" ")+'">'+r.m.map(function(m){return media(m,true);}).join("")+'</div>':media(r.m[0]);
       var side=r.c.length===2?["Left","Right"]:r.c.length===3?["Left","Middle","Right"]:null; // single pictures: description only
       h.push('<div class="g-row'+(r.sc?' side-caps':'')+'">'+pic+'<div class="cap">'+r.c.map(function(c,i){return '<span>'+(side?'<i class="side">'+side[i]+':</i>':'')+'<b>'+esc(c)+'</b></span>';}).join("")+'</div></div>');});
-    h.push('<p class="thanks">Thank You</p></div></section>');
+    h.push('<p class="thanks">'+esc(creditLine(id))+'</p></div></section>');
     proj.innerHTML=h.join("");itemCaps(proj);tieOf(proj);
     proj.querySelectorAll("video").forEach(function(v){vio?vio.observe(v):v.play().catch(function(){});});}
   // videos play only while on screen
@@ -1024,6 +1027,7 @@ html{scrollbar-gutter:stable} /* opening the viewer locks scrolling; this keeps 
     figs.forEach(function(f,i){if(!caps[i])return;var w=document.createElement("div");w.className="g-item";f.parentNode.insertBefore(w,f);w.appendChild(f);
       var c=document.createElement("p");c.className="cap-i";c.innerHTML=caps[i].innerHTML;w.appendChild(c);});});}
   itemCaps(document);
+  (function(){var t=document.querySelector("#view-nafh .thanks");if(t)t.textContent=creditLine("nafh");})(); // NAFH page is written in the HTML, so fill its credit line here
   // never leave "of" hanging at the end of a line in the intro text: tie it to the word after it
   function tieOf(root){root.querySelectorAll(".intro p").forEach(function(p){var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),n;
     var ns=[];while((n=w.nextNode()))ns.push(n);
